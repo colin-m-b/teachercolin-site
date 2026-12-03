@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="10 Edmonton · MYP 5 Individuals and Societies · Museum of Obscure Wars exhibit project">
+<meta name="theme-color" content="#1f3a33">
+<title>Museum of Obscure Wars | 10 Edmonton</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Cormorant+SC:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<style>
+:root{
+  --gallery-green:#1f3a33;
+  --deep-green:#152824;
+  --brass:#b08d57;
+  --brass-light:#d8bd8a;
+  --placard:#f6f1e6;
+  --wall:#ebe5d8;
+  --ink:#1d1d1b;
+  --soft-ink:#4a4740;
+  --oxblood:#7a2e2a;
+  --velvet:#8c2f39;
+  --sage:#dfe7df;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--wall)}
+.banner,.museum-nav,.museum-main{font-family:'Source Sans 3',sans-serif;color:var(--ink);line-height:1.6;font-size:17px}
+.banner h1,.museum-main h2,.museum-main h3{font-family:'Cormorant Garamond',serif;line-height:1.15}
+.sc{font-family:'Cormorant SC',serif;letter-spacing:.06em}
+
+/* ---------- Banner ---------- */
+.banner{background:var(--gallery-green);color:var(--placard);text-align:center;padding:56px 16px 44px;position:relative;overflow:hidden}
+.banner::before{content:"";position:absolute;inset:14px;border:1px solid rgba(216,189,138,.45);pointer-events:none}
+.banner .now-open{display:inline-block;font-family:'Cormorant SC',serif;font-weight:700;letter-spacing:.25em;color:var(--deep-green);background:var(--brass-light);padding:4px 16px;font-size:.85rem;margin-bottom:18px}
+.banner h1{font-size:clamp(2.4rem,7vw,4.4rem);font-weight:700;letter-spacing:.01em}
+.banner h1 em{color:var(--brass-light);font-style:italic;font-weight:500}
+.banner .tagline{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.35rem;color:var(--brass-light);margin-top:10px}
+.banner .course{margin-top:22px;font-size:.92rem;letter-spacing:.12em;text-transform:uppercase;color:#cfd8d3}
+
+/* ---------- Velvet rope ---------- */
+.rope{height:22px;position:relative;background:var(--wall)}
+.rope::before{content:"";position:absolute;left:8%;right:8%;top:4px;height:12px;border-bottom:5px solid var(--velvet);border-radius:0 0 50% 50%}
+.rope::after{content:"";position:absolute;left:calc(8% - 7px);right:calc(8% - 7px);top:0;height:14px;background:
+ radial-gradient(circle at 7px 7px,var(--brass) 6px,transparent 7px) left/14px 14px no-repeat,
+ radial-gradient(circle at 7px 7px,var(--brass) 6px,transparent 7px) right/14px 14px no-repeat}
+
+/* ---------- Nav ---------- */
+
+.museum-nav{position:sticky;top:0;z-index:20;background:var(--deep-green);box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.tabs{display:flex;max-width:1100px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;background:none;border:none;color:#cfd8d3;font-family:'Cormorant SC',serif;font-size:1.05rem;font-weight:600;letter-spacing:.06em;padding:14px 18px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.tab .num{color:var(--brass);margin-right:6px}
+.tab:hover{color:var(--placard)}
+.tab.active{color:var(--placard);border-bottom-color:var(--brass)}
+
+/* ---------- Layout ---------- */
+.museum-main{max-width:1000px;margin:0 auto;padding:36px 16px 70px}
+.panel{display:none;animation:fade .4s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.gallery-head{margin-bottom:22px}
+.gallery-head .room{font-family:'Cormorant SC',serif;color:var(--oxblood);font-weight:700;letter-spacing:.15em;font-size:.95rem}
+.gallery-head h2{font-size:clamp(2rem,5vw,2.7rem);color:var(--gallery-green)}
+.museum-main p+p{margin-top:12px}
+.museum-main section{margin-top:30px}
+.museum-main section>h3{font-size:1.65rem;color:var(--gallery-green);margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--brass)}
+
+/* ---------- Components ---------- */
+.placard{background:var(--placard);border:1px solid var(--brass);box-shadow:0 1px 0 var(--brass-light),0 6px 18px rgba(31,58,51,.08);padding:22px 24px;position:relative}
+.placard+.placard{margin-top:16px}
+.placard .label-tag{font-family:'Cormorant SC',serif;font-weight:700;color:var(--oxblood);letter-spacing:.12em;font-size:.9rem;display:block;margin-bottom:4px}
+.placard h3{font-size:1.5rem;color:var(--gallery-green);margin-bottom:6px}
+
+.big-question{background:var(--gallery-green);color:var(--placard);padding:30px 26px;text-align:center;margin:26px 0;border-left:6px solid var(--brass);border-right:6px solid var(--brass)}
+.big-question .sc{color:var(--brass-light);font-size:1rem;letter-spacing:.2em}
+.big-question p{font-family:'Cormorant Garamond',serif;font-size:clamp(1.5rem,3.6vw,2.05rem);font-weight:600;font-style:italic;margin-top:8px;line-height:1.3}
+
+.note{background:var(--sage);border-left:5px solid var(--gallery-green);padding:14px 18px;margin-top:16px}
+.warn{background:#f5e3df;border-left:5px solid var(--oxblood);padding:14px 18px;margin-top:16px}
+.note strong,.warn strong{color:var(--deep-green)}
+.warn strong{color:var(--oxblood)}
+
+ol.steps{list-style:none;counter-reset:s}
+ol.steps>li{counter-increment:s;position:relative;padding:4px 0 14px 54px}
+ol.steps>li::before{content:counter(s,upper-roman);position:absolute;left:0;top:2px;width:40px;height:40px;border:1px solid var(--brass);border-radius:50%;display:grid;place-items:center;font-family:'Cormorant SC',serif;font-weight:700;color:var(--oxblood);background:var(--placard)}
+ul.plain{padding-left:20px}
+ul.plain li{margin:4px 0}
+
+/* War cards */
+.wing-title{font-family:'Cormorant SC',serif;font-size:1.35rem;color:var(--oxblood);letter-spacing:.1em;margin:28px 0 12px}
+.wars{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.war{background:var(--placard);border:1px solid var(--brass);padding:18px 20px 20px;transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column}
+.war:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(31,58,51,.15)}
+.war .gal{font-family:'Cormorant SC',serif;font-size:.85rem;color:var(--brass);font-weight:700;letter-spacing:.15em}
+.war h4{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gallery-green);line-height:1.1;margin:2px 0 2px}
+.war .meta{font-size:.88rem;color:var(--soft-ink);margin-bottom:10px}
+.war .legend{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;line-height:1.3;border-top:1px solid var(--brass-light);padding-top:8px}
+.war .legend::before{content:"The legend: ";font-family:'Cormorant SC',serif;font-style:normal;color:var(--oxblood);font-weight:700;font-size:.95rem}
+.war .dig{font-size:.95rem;margin-top:10px;color:var(--soft-ink)}
+.war .dig b{color:var(--gallery-green)}
+.war .challenge{margin-top:auto;padding-top:12px}
+.war .challenge span{display:inline-block;background:var(--oxblood);color:var(--placard);font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px}
+
+/* Required pieces */
+.pieces{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}
+.piece{background:var(--placard);border-top:4px solid var(--gallery-green);padding:16px 18px;box-shadow:0 3px 10px rgba(0,0,0,.05)}
+.piece .tagline{font-family:'Cormorant SC',serif;color:var(--oxblood);font-weight:700;letter-spacing:.1em;font-size:.85rem}
+.piece h4{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--gallery-green);margin:2px 0 6px}
+.piece p{font-size:.95rem}
+.count-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px}
+.count{flex:1 1 200px;background:var(--gallery-green);color:var(--placard);padding:16px 18px;text-align:center}
+.count .n{font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:700;color:var(--brass-light);line-height:1}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:12px}
+.type{background:#fff;border:1px solid var(--brass-light);padding:12px 14px;font-size:.95rem}
+.type b{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--gallery-green);display:block}
+
+/* Museum labels */
+.label-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-top:14px}
+.museum-label{background:#fff;padding:20px 22px;box-shadow:0 4px 14px rgba(0,0,0,.08);position:relative}
+.museum-label.good{border-left:6px solid var(--gallery-green)}
+.museum-label.bad{border-left:6px solid var(--oxblood)}
+.museum-label .verdict{position:absolute;top:-12px;right:14px;font-family:'Cormorant SC',serif;font-weight:700;padding:2px 12px;font-size:.9rem;letter-spacing:.08em;color:var(--placard)}
+.good .verdict{background:var(--gallery-green)}
+.bad .verdict{background:var(--oxblood)}
+.museum-label .t{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.3rem;line-height:1.2}
+.museum-label .o{font-size:.88rem;color:var(--soft-ink);margin:4px 0 10px;font-style:italic}
+.museum-label .wc{margin-top:12px;font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft-ink)}
+.anatomy{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+.anatomy div{background:var(--placard);border:1px dashed var(--brass);padding:14px}
+.anatomy b{font-family:'Cormorant SC',serif;color:var(--oxblood);letter-spacing:.08em;display:block}
+
+/* Word counter */
+.counter{background:var(--gallery-green);color:var(--placard);padding:22px;margin-top:16px}
+.counter h4{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--brass-light)}
+.counter textarea{width:100%;min-height:120px;margin-top:10px;padding:12px;font:inherit;font-size:1rem;border:none;background:var(--placard);color:var(--ink);resize:vertical}
+.counter .readout{margin-top:10px;font-weight:700;font-size:1.05rem}
+.counter .readout.over{color:#f3a59c}
+.counter .readout.ok{color:#bfe0c6}
+.counter .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.counter button{background:var(--brass-light);color:var(--deep-green);border:none;font-family:'Cormorant SC',serif;font-weight:700;letter-spacing:.06em;padding:6px 14px;cursor:pointer;font-size:1rem}
+.counter button.on{background:var(--placard);outline:2px solid var(--brass)}
+
+/* Checklist */
+.checklist{list-style:none}
+.checklist li{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px dotted var(--brass-light);cursor:pointer}
+.checklist .box{flex:0 0 22px;height:22px;border:2px solid var(--gallery-green);margin-top:2px;display:grid;place-items:center;color:var(--placard);font-weight:700;font-size:.9rem}
+.checklist li.done .box{background:var(--gallery-green)}
+.checklist li.done span:last-child{color:var(--soft-ink);text-decoration:line-through}
+
+/* Timeline of checkpoints */
+.checkpoints{border-left:3px solid var(--brass);margin-left:10px;padding-left:24px}
+.cp{position:relative;padding-bottom:18px}
+.cp::before{content:"";position:absolute;left:-33px;top:5px;width:15px;height:15px;border-radius:50%;background:var(--placard);border:3px solid var(--gallery-green)}
+.cp b{font-family:'Cormorant Garamond',serif;font-size:1.25rem;color:var(--gallery-green)}
+.cp .when{font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--oxblood)}
+
+/* Shifts */
+.shifts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:12px}
+.shift{background:var(--placard);border:1px solid var(--brass);padding:20px}
+.shift .badge{display:inline-block;background:var(--gallery-green);color:var(--brass-light);font-family:'Cormorant SC',serif;font-weight:700;letter-spacing:.12em;padding:3px 12px;margin-bottom:8px}
+.shift h4{font-family:'Cormorant Garamond',serif;font-size:1.45rem;color:var(--gallery-green);margin-bottom:6px}
+
+/* Skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
+.skill{background:#fff;border-top:4px solid var(--brass);padding:14px 16px}
+.skill b{font-family:'Cormorant SC',serif;color:var(--oxblood);letter-spacing:.06em;display:block;font-size:1.05rem}
+
+/* AI table */
+.ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.ai-col{padding:16px 18px}
+.ai-col.yes{background:var(--sage);border-top:4px solid var(--gallery-green)}
+.ai-col.no{background:#f5e3df;border-top:4px solid var(--oxblood)}
+.ai-col h4{font-family:'Cormorant Garamond',serif;font-size:1.35rem;margin-bottom:6px}
+@media (max-width:640px){.ai-grid{grid-template-columns:1fr}}
+
+/* Parents */
+.q-list{list-style:none}
+.q-list li{background:var(--placard);border-left:4px solid var(--brass);padding:10px 14px;margin:8px 0;font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-style:italic}
+
+@media print{.museum-nav,.site-header,.counter{display:none}.panel{display:block!important}}
+</style>
+</head>
+<body class="accent-edmonton">
+
+    <header class="site-header">
+        <div class="wrap">
+            <div class="site-header__brand">
+                <span class="site-header__name">Teacher Colin</span>
+                <span class="site-header__tagline" data-en="Dewey Schools · IB MYP" data-vi="Trường Dewey · Chương trình IB MYP">Dewey Schools · IB MYP</span>
+            </div>
+            <nav class="site-header__nav" aria-label="Main">
+                <a href="../index.html" data-en="Home" data-vi="Trang chủ">Home</a>
+                <a href="../8-athens.html">8 Athens</a><a href="../9-zurich.html">9 Zurich</a><a href="../10-edmonton.html" class="is-current">10 Edmonton</a>
+                <a href="../summer-learning.html" data-en="Summer Learning" data-vi="Học tập mùa hè">Summer Learning</a>
+                <span class="lang-toggle">
+                    <button type="button" class="is-active" data-lang="en">EN</button>
+                    <button type="button" data-lang="vi">VI</button>
+                </span>
+            </nav>
+        </div>
+    </header>
+
+
+<header class="banner">
+  <div class="now-open">Now Open</div>
+  <h1>Museum of <em>Obscure</em> Wars</h1>
+  <p class="tagline">Strange names. Serious history.</p>
+  <p class="course">Grade 10 Edmonton &nbsp;·&nbsp; MYP 5 Individuals &amp; Societies</p>
+</header>
+<div class="rope"></div>
+
+<nav class="museum-nav" aria-label="Assignment sections">
+  <div class="tabs">
+    <button class="tab active" data-tab="exhibition"><span class="num">I</span>The Exhibition</button>
+    <button class="tab" data-tab="collection"><span class="num">II</span>The Collection</button>
+    <button class="tab" data-tab="build"><span class="num">III</span>Build Your Exhibit</button>
+    <button class="tab" data-tab="labels"><span class="num">IV</span>Writing Labels</button>
+    <button class="tab" data-tab="opening"><span class="num">V</span>Opening Day</button>
+    <button class="tab" data-tab="rules"><span class="num">VI</span>Sources &amp; AI</button>
+    <button class="tab" data-tab="parents"><span class="num">VII</span>For Parents</button>
+  </div>
+</nav>
+
+<main class="museum-main">
+
+<!-- ================= I. THE EXHIBITION ================= -->
+<div class="panel active" id="exhibition">
+  <div class="gallery-head"><span class="room">Gallery I</span><h2>The Exhibition</h2></div>
+
+  <p>A war over a pig. A war over a pastry shop. A war against emus. These wars sound like jokes, and that's exactly why they're worth a closer look. A funny name is an <strong>interpretation</strong>: somebody chose it, and it shapes what people remember and what they forget.</p>
+  <p>Alone or with a partner, you'll research one obscure war and build a small museum exhibit about it. On Opening Day, every exhibit goes on display at once and the class tours the whole museum.</p>
+
+  <div class="big-question">
+    <span class="sc">The Big Question every exhibit answers</span>
+    <p>Why is this war remembered (or forgotten) the way it is, and what does that memory leave out?</p>
+  </div>
+
+  <section>
+    <h3>Why we're doing this</h3>
+    <p>After Winter Break you'll build the <strong>Museum of History of History</strong>, where every exhibit explores a historical debate. This exhibit is your practice run. Try out the skills now, while the stakes are low and the topics are ridiculous.</p>
+    <div class="skills">
+      <div class="skill"><b>Investigating</b>Finding reliable sources, including a primary source, and citing them properly.</div>
+      <div class="skill"><b>Communicating</b>Saying a lot in very few words. Museum labels are short on purpose.</div>
+      <div class="skill"><b>Thinking critically</b>Separating the legend from the evidence, and asking who made the legend.</div>
+    </div>
+  </section>
+
+  <div class="note"><strong>This is practice work and will not be graded.</strong> You'll get feedback from your teacher and from your visitors on Opening Day. Use it. The same skills will be assessed in the Museum of History of History.</div>
+
+  <section>
+    <h3>Checkpoints</h3>
+    <div class="checkpoints">
+      <div class="cp"><span class="when">Thursday, Dec 3</span><br><b>Claim your war</b><br>Choose your war, and decide whether you're working alone or with a partner.</div>
+      <div class="cp"><span class="when">Friday, Dec 4</span><br><b>Gather your sources</b><br>At least three reliable sources, including at least one primary source. Note where each one came from.</div>
+      <div class="cp"><span class="when">Next week · Build lesson 1</span><br><b>Labels lesson, then panel and timeline</b><br>Learn how to write a museum label and practise cutting one to 40 words. Then draft your overview panel and timeline, and choose your items. Anything that needs printing goes to print by the end of the lesson.</div>
+      <div class="cp"><span class="when">Next week · Build lesson 2</span><br><b>Finish, then peer-check labels</b><br>Finish your items and labels. In the last 15 minutes, another student checks every label against the 40-word limit.</div>
+      <div class="cp"><span class="when">Friday, Dec 11</span><br><b>Opening Day</b><br>All exhibits on display together.</div>
+    </div>
+    <div class="note"><strong>Plan to finish in class.</strong> Keep your exhibit simple enough to build in the lessons above. Anything not finished by the end of Build lesson 2 is homework.</div>
+  </section>
+</div>
+
+<!-- ================= II. THE COLLECTION ================= -->
+<div class="panel" id="collection">
+  <div class="gallery-head"><span class="room">Gallery II</span><h2>The Collection</h2></div>
+  <p>Choose one war. Each war can be claimed by <strong>only one exhibit</strong>, so first come, first served. Every war comes with a legend (the version people usually repeat) and a question to dig into. Your job is to find out what the legend leaves out.</p>
+  <div class="note"><strong>Want a different war?</strong> Suggest one to your teacher for approval. It must be a real war or armed standoff, and it can't be one we've studied in class.</div>
+
+  <div class="wing-title">East Wing · Wars with Ridiculous Names</div>
+  <div class="wars">
+    <div class="war"><span class="gal">No. 01</span><h4>The Emu War</h4><div class="meta">1932 · Western Australia</div>
+      <p class="legend">The Australian army went to war with emus, and lost.</p>
+      <p class="dig"><b>Dig into:</b> Who were the farmers asking for help, and how did they end up farming that land?</p></div>
+    <div class="war"><span class="gal">No. 02</span><h4>War of Jenkins' Ear</h4><div class="meta">1739–1748 · Britain vs Spain</div>
+      <p class="legend">Britain went to war because a Spanish officer cut off a sailor's ear.</p>
+      <p class="dig"><b>Dig into:</b> The ear was cut off in 1731. Why did the war start eight years later?</p></div>
+    <div class="war"><span class="gal">No. 03</span><h4>The Pastry War</h4><div class="meta">1838–1839 · France vs Mexico</div>
+      <p class="legend">France invaded Mexico over a ruined bakery.</p>
+      <p class="dig"><b>Dig into:</b> What else did France want from Mexico?</p></div>
+    <div class="war"><span class="gal">No. 04</span><h4>The Football War</h4><div class="meta">1969 · El Salvador vs Honduras</div>
+      <p class="legend">Two countries went to war over a football match.</p>
+      <p class="dig"><b>Dig into:</b> What was happening to Salvadoran families living in Honduras?</p></div>
+    <div class="war"><span class="gal">No. 05</span><h4>War of the Stray Dog</h4><div class="meta">1925 · Greece vs Bulgaria</div>
+      <p class="legend">A dog wandered across a border and almost started a war.</p>
+      <p class="dig"><b>Dig into:</b> The League of Nations stopped this war. Why did it work here when it failed later?</p></div>
+    <div class="war"><span class="gal">No. 06</span><h4>The Pig War</h4><div class="meta">1859 · United States vs Britain</div>
+      <p class="legend">Two empires faced off over a dead pig.</p>
+      <p class="dig"><b>Dig into:</b> Why did it take 12 years, and a German emperor, to settle?</p></div>
+  </div>
+
+  <div class="wing-title">West Wing · Wars Almost Nobody Remembers</div>
+  <div class="wars">
+    <div class="war"><span class="gal">No. 07</span><h4>The Cod Wars</h4><div class="meta">1958–1976 · Britain vs Iceland</div>
+      <p class="legend">A tiny country with no army beat the Royal Navy.</p>
+      <p class="dig"><b>Dig into:</b> What did Iceland have that Britain and NATO needed?</p></div>
+    <div class="war"><span class="gal">No. 08</span><h4>The Toledo War</h4><div class="meta">1835–1836 · Michigan vs Ohio</div>
+      <p class="legend">Two US states nearly went to war over a strip of land.</p>
+      <p class="dig"><b>Dig into:</b> Michigan "lost." So why did it end up with a huge piece of land instead?</p></div>
+    <div class="war"><span class="gal">No. 09</span><h4>The Aroostook War</h4><div class="meta">1838–1839 · United States vs Britain</div>
+      <p class="legend">A war where nobody actually fought.</p>
+      <p class="dig"><b>Dig into:</b> Lumberjacks, bad maps, and a treaty: who really decided the border?</p></div>
+    <div class="war"><span class="gal">No. 10</span><h4>Anglo-Zanzibar War</h4><div class="meta">1896 · Britain vs Zanzibar</div>
+      <p class="legend">The shortest war in history, at around 40 minutes.</p>
+      <p class="dig"><b>Dig into:</b> Why did Britain care so much who ruled Zanzibar?</p></div>
+  </div>
+</div>
+
+<!-- ================= III. BUILD YOUR EXHIBIT ================= -->
+<div class="panel" id="build">
+  <div class="gallery-head"><span class="room">Gallery III</span><h2>Build Your Exhibit</h2></div>
+  <p>Your exhibit is a small room in a museum: about half a table or a section of wall. A visitor should be able to take it in within <strong>three minutes</strong> and walk away knowing something they didn't before.</p>
+
+  <section>
+    <h3>The steps</h3>
+    <ol class="steps">
+      <li><strong>Claim your war.</strong> Choose from The Collection or get your own idea approved. Decide whether you're working alone or with a partner.</li>
+      <li><strong>Research.</strong> Find at least three reliable sources, including at least one primary source. See <em>Sources &amp; AI</em>.</li>
+      <li><strong>Answer the Big Question.</strong> Figure out what the legend says, what the evidence says, and why the two are different.</li>
+      <li><strong>Collect and create your items.</strong> Choose items that <em>show</em> something, not just decorate.</li>
+      <li><strong>Write your labels.</strong> Every item gets one. 40 words maximum. See <em>Writing Labels</em>.</li>
+      <li><strong>Set up and open.</strong> Install your exhibit on Opening Day. You won't be standing next to it, so it has to explain itself.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h3>What's in every exhibit</h3>
+    <div class="pieces">
+      <div class="piece"><span class="tagline">Required</span><h4>Overview Panel</h4><p>A poster with the war's name, dates, and sides, what happened, and your answer to the Big Question. <strong>150 words maximum.</strong></p></div>
+      <div class="piece"><span class="tagline">Required</span><h4>Timeline</h4><p>5–10 key events, each dated and explained in one line. Include what happened <em>after</em> the war, too.</p></div>
+      <div class="piece"><span class="tagline">Required</span><h4>Exhibit Items</h4><p>Objects, images, and displays chosen from the list below, each with its own label.</p></div>
+      <div class="piece"><span class="tagline">Required</span><h4>Works Cited Card</h4><p>Your full source list, displayed at the exhibit. Each label also credits its own source in short form.</p></div>
+    </div>
+    <div class="count-row">
+      <div class="count"><div class="n">3</div>exhibit items if you work <strong>alone</strong></div>
+      <div class="count"><div class="n">5</div>exhibit items if you work <strong>with a partner</strong></div>
+      <div class="count"><div class="n">3+</div>different item <strong>types</strong> in every exhibit</div>
+    </div>
+  </section>
+
+  <section>
+    <h3>Item types</h3>
+    <div class="types">
+      <div class="type"><b>Map</b>Where it happened, what was disputed, or how the borders changed.</div>
+      <div class="type"><b>Primary source</b>A document, letter, newspaper, photograph, or painting from the time.</div>
+      <div class="type"><b>Artifact or reproduction</b>A real object, or a replica you make or print. A replica must be labelled as a replica.</div>
+      <div class="type"><b>Diagram</b>Show how something worked: a battle, a trade route, a chain of causes.</div>
+      <div class="type"><b>Person profile</b>A key figure: who they were, and what they wanted.</div>
+      <div class="type"><b>Legend vs. Evidence panel</b>The popular story set side by side with what the sources actually show.</div>
+      <div class="type"><b>Short video</b>Under one minute, played on a device. Archival footage, or a clip you've cut from a documentary.</div>
+    </div>
+    <div class="note"><strong>Your primary source counts twice.</strong> It meets the source rule and can also be one of your exhibit items.</div>
+    <div class="note"><strong>The test for every item:</strong> If you removed it, would a visitor learn less? If not, replace it.</div>
+  </section>
+
+  <section>
+    <h3>Before Opening Day: your checklist</h3>
+    <p style="font-size:.92rem;color:var(--soft-ink);margin-bottom:6px">Click to tick items off.</p>
+    <ul class="checklist">
+      <li><span class="box"></span><span>My overview panel answers the Big Question, in 150 words or fewer.</span></li>
+      <li><span class="box"></span><span>My timeline has 5–10 dated events, including what happened after the war.</span></li>
+      <li><span class="box"></span><span>I have 3 items (5 with a partner), using at least 3 different types.</span></li>
+      <li><span class="box"></span><span>Every label's "why it matters" section is 40 words or fewer.</span></li>
+      <li><span class="box"></span><span>Every label credits its source.</span></li>
+      <li><span class="box"></span><span>I used at least 3 reliable sources, including at least 1 primary source, and none of them is Wikipedia.</span></li>
+      <li><span class="box"></span><span>My works cited card is on display.</span></li>
+      <li><span class="box"></span><span>Every replica or AI-generated image is labelled as one.</span></li>
+      <li><span class="box"></span><span>A visitor could understand my exhibit without me there to explain it.</span></li>
+    </ul>
+  </section>
+</div>
+
+<!-- ================= IV. WRITING LABELS ================= -->
+<div class="panel" id="labels">
+  <div class="gallery-head"><span class="room">Gallery IV</span><h2>Writing Labels</h2></div>
+  <p>Museum visitors stand while they read, and most will read for under a minute. Good labels are short, specific, and make the visitor <em>look again</em> at the object. A long label isn't a better label. It's a label nobody finishes.</p>
+
+  <section>
+    <h3>Anatomy of a label</h3>
+    <div class="anatomy">
+      <div><b>1 · Title</b>What the item is. Short and specific.</div>
+      <div><b>2 · Origin</b>Who made it, when, where it is now (or where you found it).</div>
+      <div><b>3 · Why it matters</b>Two or three sentences. What should the visitor notice, and what does it reveal? <strong>The 40-word limit applies to this part.</strong></div>
+    </div>
+  </section>
+
+  <section>
+    <h3>Spot the difference</h3>
+    <div class="label-compare">
+      <div class="museum-label bad"><span class="verdict">Too much</span>
+        <div class="t">Treaty Painting</div>
+        <p>This is a very famous painting that shows the signing of the Treaty of Versailles which happened in 1919 after the First World War ended. The Treaty of Versailles was very important because it ended the war and it also punished Germany in many ways, like making Germany pay reparations and lose land and accept the blame for the war. The painting has many people in it who were important leaders at the time. It is very detailed and you can see that the room is very big and fancy with lots of mirrors and gold decorations.</p>
+        <div class="wc">97 words · no source · tells you nothing you can't see</div></div>
+      <div class="museum-label good"><span class="verdict">Just right</span>
+        <div class="t">The Signing of Peace in the Hall of Mirrors</div>
+        <p class="o">William Orpen, oil painting, 1919. Imperial War Museum, London.</p>
+        <p>Orpen was Britain's official war artist. The Allied leaders fill the room, while the German delegates sit with their backs to us. Whose victory was this painting made to celebrate?</p>
+        <div class="wc">30 words · source credited · makes you look again</div></div>
+    </div>
+  </section>
+
+  <div class="counter">
+    <h4>Label word counter</h4>
+    <div class="row">
+      <span>Limit:</span>
+      <button class="limit on" data-limit="40">Item label · 40</button>
+      <button class="limit" data-limit="150">Overview panel · 150</button>
+    </div>
+    <textarea id="labelText" placeholder="Paste or type your label here..."></textarea>
+    <div class="readout" id="readout">0 / 40 words</div>
+  </div>
+</div>
+
+<!-- ================= V. OPENING DAY ================= -->
+<div class="panel" id="opening">
+  <div class="gallery-head"><span class="room">Gallery V</span><h2>Opening Day</h2></div>
+  <p><strong>Friday, December 11.</strong> The classroom becomes the museum. Every exhibit goes on display at the same time, and everyone tours the museum together.</p>
+
+  <div class="shifts">
+    <div class="shift"><span class="badge">Before the doors open</span><h4>The Curator</h4>
+      <ul class="plain">
+        <li>Set up your exhibit at the start of the lesson.</li>
+        <li>Check that every item has its label and every label is easy to read.</li>
+        <li>Put your works cited card where visitors can see it.</li>
+        <li>Then step away. In a real museum the curator isn't there, so <strong>your labels do the talking.</strong></li>
+      </ul></div>
+    <div class="shift"><span class="badge">Once the museum is open</span><h4>The Visitor</h4>
+      <ul class="plain">
+        <li>Visit <strong>every</strong> exhibit except your own.</li>
+        <li>At each one, fill in a visitor card:
+          <ul class="plain">
+            <li>The most interesting item, and why</li>
+            <li>The label that worked best</li>
+            <li>One question the exhibit left you with</li>
+          </ul></li>
+        <li>Leave the card for the exhibit's creators.</li>
+      </ul></div>
+  </div>
+
+  <section>
+    <h3>After the museum closes</h3>
+    <p>Read your visitor cards, then write a short reflection:</p>
+    <ul class="plain" style="margin-top:8px">
+      <li>Which of your items did visitors notice most, and which did they skip?</li>
+      <li>What did visitors still have questions about?</li>
+      <li><strong>One thing you'll do differently for the Museum of History of History.</strong></li>
+    </ul>
+  </section>
+</div>
+
+<!-- ================= VI. SOURCES & AI ================= -->
+<div class="panel" id="rules">
+  <div class="gallery-head"><span class="room">Gallery VI</span><h2>Sources &amp; AI</h2></div>
+
+  <section>
+    <h3>Sources</h3>
+    <ul class="plain">
+      <li>Use <strong>at least three reliable sources</strong>, and cite them on your works cited card.</li>
+      <li>At least <strong>one must be a primary source</strong>: a document, newspaper, image, map, or object from the time of the war. It can also be one of your exhibit items.</li>
+      <li>Each exhibit label credits where that item came from, in short form (e.g., <em>"Source: Imperial War Museum"</em>).</li>
+    </ul>
+    <div class="warn"><strong>You cannot cite Wikipedia.</strong> But you <em>can</em> use it to find sources. Scroll to the bottom of the article to the references, and follow them to the originals.</div>
+    <div class="note"><strong>Good places to look:</strong> museum and archive websites, digitised newspaper archives, university and government sites, and books in the library. Ask: <em>Who made this? When? Why?</em></div>
+  </section>
+
+  <section>
+    <h3>AI rules</h3>
+    <div class="ai-grid">
+      <div class="ai-col yes"><h4>✓ You may use AI to…</h4>
+        <ul class="plain">
+          <li>Find sources</li>
+          <li>Explain unfamiliar vocabulary, terms, or references in your research</li>
+          <li>Generate images. List your prompts on your works cited card.</li>
+        </ul></div>
+      <div class="ai-col no"><h4>✗ You may not use AI to…</h4>
+        <ul class="plain">
+          <li>Write any words that appear in your exhibit: labels, panel, timeline</li>
+          <li>Decide your answer to the Big Question</li>
+          <li>Plan or structure your exhibit</li>
+        </ul></div>
+    </div>
+    <div class="warn"><strong>An AI image is not an artifact.</strong> If you display one, its label must say <em>"AI-generated reconstruction."</em> Passing off a made-up image as historical evidence is exactly how false history spreads.</div>
+  </section>
+</div>
+
+<!-- ================= VII. PARENTS ================= -->
+<div class="panel" id="parents">
+  <div class="gallery-head"><span class="room">Gallery VII</span><h2>For Parents</h2></div>
+  <p>Your child is building a small museum exhibit about an unusual war. It's a practice project, not graded, designed to build research and communication skills before a larger assessed project after Winter Break. The most helpful thing you can do is ask good questions. Please don't provide answers.</p>
+
+  <section>
+    <h3>Questions you can ask</h3>
+    <ul class="q-list">
+      <li>"What's the funny version of this war, and what really happened?"</li>
+      <li>"Where did you find that? Who made that source, and when?"</li>
+      <li>"If a stranger read only this label, what would they learn?"</li>
+      <li>"Which item in your exhibit is the most important? Why?"</li>
+      <li>"If I didn't know anything about this war, what would your exhibit teach me?"</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>How to help</h3>
+    <ul class="plain">
+      <li>Read your child's labels as if you were a museum visitor, and tell them what you understood. This is the single most useful thing you can do.</li>
+      <li>Help with materials: printing, card, a replica object.</li>
+      <li>Help your child plan their time around the checkpoints.</li>
+    </ul>
+  </section>
+
+  <div class="warn"><strong>Please avoid</strong> writing or rewording labels, choosing the war or the items, or finding sources for your child. Short, imperfect labels written by your child are worth far more than polished ones written by someone else, or by AI.</div>
+</div>
+
+</main>
+
+<footer class="site-footer">
+        <div class="wrap">
+            <div>
+                <div class="site-footer__name">Mr. Colin Brownlie</div>
+                <div class="site-footer__meta" data-en="teachercolin.com · Dewey Schools, Hanoi" data-vi="teachercolin.com · Trường Dewey, Hà Nội">teachercolin.com · Dewey Schools, Hanoi</div>
+                <div class="site-footer__contact" data-en="Contact: Parents — Edufit App · Students — Email" data-vi="Liên hệ: Phụ huynh — Ứng dụng Edufit · Học sinh — Email">Contact: Parents — Edufit App · Students — Email</div>
+            </div>
+            <nav class="site-footer__links" aria-label="Footer">
+                <a href="../index.html" data-en="Home" data-vi="Trang chủ">Home</a>
+                <a href="../8-athens.html">8 Athens</a><a href="../9-zurich.html">9 Zurich</a><a href="../10-edmonton.html" class="is-current">10 Edmonton</a>
+                <a href="../summer-learning.html" data-en="Summer Learning" data-vi="Học tập mùa hè">Summer Learning</a>
+            </nav>
+        </div>
+    </footer>
+
+<script src="../assets/lang-toggle.js"></script>
+
+<script>
+// Tabs
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.tab).classList.add('active');
+    window.scrollTo({top:document.querySelector('.museum-nav').offsetTop,behavior:'smooth'});
+  });
+});
+// Checklist
+document.querySelectorAll('.checklist li').forEach(li=>{
+  li.addEventListener('click',()=>{
+    li.classList.toggle('done');
+    li.querySelector('.box').textContent=li.classList.contains('done')?'✓':'';
+  });
+});
+// Word counter
+let limit=40;
+const ta=document.getElementById('labelText'),ro=document.getElementById('readout');
+function count(){
+  const n=ta.value.trim()?ta.value.trim().split(/\s+/).length:0;
+  ro.textContent=n+' / '+limit+' words'+(n>limit?' · cut '+(n-limit)+' more':(n?' · within the limit':''));
+  ro.className='readout'+(n>limit?' over':(n?' ok':''));
+}
+ta.addEventListener('input',count);
+document.querySelectorAll('.limit').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.limit').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');limit=+b.dataset.limit;count();
+  });
+});
+</script>
+</body>
+</html>
