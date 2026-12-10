@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Station 3: Dear Poet, From Wilfred Owen | 9 Zurich</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=IM+Fell+English+SC&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="stations.css">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <style>
+        /* Theme: a soldier's writing case from 1917. The poems are printed broadsheets; the task is a field-service letter. */
+        body { font-family: 'IBM Plex Sans', sans-serif; background: #4A4A3A; background-image: linear-gradient(135deg, rgba(255,255,255,.03) 25%, transparent 25%, transparent 50%, rgba(255,255,255,.03) 50%, rgba(255,255,255,.03) 75%, transparent 75%); background-size: 22px 22px; }
+        .case { background: #EFE6CF; margin: 30px 0; padding: 34px clamp(18px, 3vw, 42px) 30px; box-shadow: 0 10px 0 rgba(0,0,0,.25); border: 1px solid #C9BB94; }
+        .eyebrow { font-family: 'IM Fell English SC', serif; letter-spacing: .12em; color: #7A2E1D; font-size: 18px; }
+        h1 { font-family: 'IM Fell English SC', serif; font-weight: 400; font-size: clamp(44px, 7vw, 78px); line-height: 1; margin: 4px 0 10px; }
+        .lede { font-family: 'Crimson Pro', Georgia, serif; font-size: 21px; max-width: 62ch; }
+        .st-meta { margin-top: 14px; color: #5B3A22; }
+
+        .layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 10px; }
+        @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+
+        .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 0; }
+        .tabs button { text-align: left; border: 2px solid #2E2A20; border-bottom: 0; background: #DCCFAE; padding: 10px 12px; cursor: pointer; touch-action: manipulation; }
+        .tabs button span { display: block; font-family: 'Crimson Pro', serif; font-weight: 600; font-size: 18px; line-height: 1.15; }
+        .tabs button small { font-size: 13px; color: #5F5A4C; }
+        .tabs button[aria-selected="true"] { background: #FFFDF6; position: relative; top: 2px; }
+        .sheet { background: #FFFDF6; border: 2px solid #2E2A20; padding: 26px 30px 28px; min-height: 320px; }
+        .pick-msg { font-family: 'Crimson Pro', serif; font-size: 20px; color: #5F5A4C; }
+        .poem h2 { font-family: 'IM Fell English SC', serif; font-weight: 400; font-size: 34px; line-height: 1.05; }
+        .poet { font-family: 'Crimson Pro', serif; font-style: italic; font-size: 18px; color: #5F5A4C; margin: 4px 0 18px; }
+        .stanza { font-family: 'Crimson Pro', Georgia, serif; font-size: 21px; line-height: 1.5; margin-bottom: 18px; }
+        .stanza .in { padding-left: 1.6em; }
+        .stanza .in2 { padding-left: 3.2em; }
+        .stanza .part { font-family: 'IM Fell English SC', serif; font-size: 18px; color: #7A2E1D; }
+        .gloss { font-size: 15px; border-top: 1px dashed #B9AE90; padding-top: 10px; }
+        .choose { margin-top: 14px; }
+
+        .letter { background: #F7F1E1; border: 1px solid #C9BB94; padding: 22px 24px; position: sticky; top: 14px;
+            background-image: repeating-linear-gradient(transparent 0 33px, rgba(80,110,160,.18) 33px 34px); }
+        @media (max-width: 900px) { .letter { position: static; } }
+        .letter h3 { font-family: 'IM Fell English SC', serif; font-weight: 400; font-size: 26px; }
+        .letter .from { font-family: 'Crimson Pro', serif; font-style: italic; font-size: 17px; margin-bottom: 10px; }
+        .letter ol { padding-left: 1.3em; font-size: 17px; }
+        .letter li { margin: 8px 0; }
+        .letter .tip { font-family: 'Crimson Pro', serif; font-size: 18px; margin-top: 12px; }
+        .owen { margin-top: 14px; font-size: 15px; background: #FFFDF6; border-left: 5px solid #7A2E1D; padding: 10px 12px; }
+        .st-source { color: #3B443E; border-top-color: #C9BB94; margin-bottom: 0; }
+    </style>
+</head>
+<body>
+    <div class="st-bar">
+        <span class="st-bar__class">9 Zurich · Anti-war stations</span>
+        <a href="index.html">← All stations</a>
+    </div>
+
+    <main class="st-wrap">
+        <section class="case">
+            <div class="eyebrow">Station 3 · Poems that praise war</div>
+            <h1>Dear Poet, From Wilfred Owen</h1>
+            <p class="lede">You have read Wilfred Owen’s “Dulce et Decorum Est.” Not every poet saw war the way he did. These three poems were written to make war look noble, exciting or glorious. What would Owen say to their authors?</p>
+            <div class="st-meta"><span>Station 3</span><span>12 minutes</span></div>
+
+            <div class="layout">
+                <div>
+                    <div class="tabs" role="tablist" aria-label="Choose a poem"><button type="button" role="tab" data-p="pope" aria-selected="false"><span>Who’s for the Game?</span><small>Jessie Pope</small></button><button type="button" role="tab" data-p="brooke" aria-selected="false"><span>The Soldier</span><small>Rupert Brooke</small></button><button type="button" role="tab" data-p="tennyson" aria-selected="false"><span>The Charge of the Light Brigade</span><small>Alfred, Lord Tennyson</small></button></div>
+                    <div class="sheet">
+                        <p class="pick-msg" id="pickMsg">Read all three poems quickly using the tabs above. Then choose <strong>one</strong> to focus on.</p>
+                        <article class="poem" id="p-pope" hidden><h2>Who’s for the Game?</h2><div class="poet">Jessie Pope · Published in a British newspaper, 1915</div><div class="stanza"><div>Who’s for the game, the biggest that’s played,</div><div>The red crashing game of a fight?</div><div>Who’ll grip and tackle the job unafraid?</div><div>And who thinks he’d rather sit tight?</div></div><div class="stanza"><div>Who’ll toe the line for the signal to “Go!”?</div><div>Who’ll give his country a hand?</div><div>Who wants a turn to himself in the show?</div><div>And who wants a seat in the stand?</div></div><div class="stanza"><div>Who knows it won’t be a picnic – not much –</div><div>Yet eagerly shoulders a gun?</div><div>Who would much rather come back with a crutch</div><div>Than lie low and be out of the fun?</div></div><div class="stanza"><div>Come along, lads –</div><div>But you’ll come on all right –</div><div>For there’s only one course to pursue,</div><div>Your country is up to her neck in a fight,</div><div>And she’s looking and calling for you.</div></div></article><article class="poem" id="p-brooke" hidden><h2>The Soldier</h2><div class="poet">Rupert Brooke · From <i>1914 and Other Poems</i>, 1915</div><div class="stanza"><div>If I should die, think only this of me:</div><div class="in">That there’s some corner of a foreign field</div><div>That is for ever England. There shall be</div><div class="in">In that rich earth a richer dust concealed;</div><div>A dust whom England bore, shaped, made aware,</div><div class="in">Gave, once, her flowers to love, her ways to roam,</div><div>A body of England’s, breathing English air,</div><div class="in">Washed by the rivers, blest by suns of home.</div></div><div class="stanza"><div>And think, this heart, all evil shed away,</div><div class="in">A pulse in the eternal mind, no less</div><div class="in2">Gives somewhere back the thoughts by England given;</div><div>Her sights and sounds; dreams happy as her day;</div><div class="in">And laughter, learnt of friends; and gentleness,</div><div class="in2">In hearts at peace, under an English heaven.</div></div></article><article class="poem" id="p-tennyson" hidden><h2>The Charge of the Light Brigade</h2><div class="poet">Alfred, Lord Tennyson · About a battle in the Crimean War, 1854</div><div class="stanza"><div class="part">I</div><div>Half a league, half a league,</div><div class="in">Half a league onward,</div><div>All in the valley of Death</div><div class="in">Rode the six hundred.</div><div>“Forward, the Light Brigade!</div><div>Charge for the guns!” he said.</div><div>Into the valley of Death</div><div class="in">Rode the six hundred.</div></div><div class="stanza"><div class="part">II</div><div>“Forward, the Light Brigade!”</div><div>Was there a man dismayed?</div><div>Not though the soldier knew</div><div class="in">Someone had blundered.</div><div class="in">Theirs not to make reply,</div><div class="in">Theirs not to reason why,</div><div class="in">Theirs but to do and die.</div><div>Into the valley of Death</div><div class="in">Rode the six hundred.</div></div><div class="stanza"><div class="part">III</div><div>Cannon to right of them,</div><div>Cannon to left of them,</div><div>Cannon in front of them</div><div class="in">Volleyed and thundered;</div><div>Stormed at with shot and shell,</div><div>Boldly they rode and well,</div><div>Into the jaws of Death,</div><div>Into the mouth of hell</div><div class="in">Rode the six hundred.</div></div><div class="stanza"><div class="part">IV</div><div>Flashed all their sabres bare,</div><div>Flashed as they turned in air</div><div>Sabring the gunners there,</div><div>Charging an army, while</div><div class="in">All the world wondered.</div><div>Plunged in the battery-smoke</div><div>Right through the line they broke;</div><div>Cossack and Russian</div><div>Reeled from the sabre stroke</div><div class="in">Shattered and sundered.</div><div>Then they rode back, but not</div><div class="in">Not the six hundred.</div></div><div class="stanza"><div class="part">V</div><div>Cannon to right of them,</div><div>Cannon to left of them,</div><div>Cannon behind them</div><div class="in">Volleyed and thundered;</div><div>Stormed at with shot and shell,</div><div>While horse and hero fell,</div><div>They that had fought so well</div><div>Came through the jaws of Death,</div><div>Back from the mouth of hell,</div><div>All that was left of them,</div><div class="in">Left of six hundred.</div></div><div class="stanza"><div class="part">VI</div><div>When can their glory fade?</div><div>O the wild charge they made!</div><div class="in">All the world wondered.</div><div>Honour the charge they made!</div><div>Honour the Light Brigade,</div><div class="in">Noble six hundred!</div></div><p class=gloss><b>Glossary:</b> <i>league</i> = about 5 km · <i>battery</i> = a group of cannons · <i>sabre</i> = a curved sword · <i>Cossack</i> = a Russian cavalry soldier</p></article>
+                    </div>
+                </div>
+
+                <aside class="letter">
+                    <h3>Your task</h3>
+                    <div class="from">On active service, France, 1917</div>
+                    <ol>
+                        <li>Read all three poems quickly. Choose <strong>one</strong> to focus on.</li>
+                        <li>Read your poem again carefully. Note the words and images that make war sound glorious.</li>
+                        <li>Pretend you are <strong>Wilfred Owen</strong>. In your packet, answer as Owen, using “I”:
+                            <ul>
+                                <li>How do you feel about this poem?</li>
+                                <li>What would you say to the author about how they portray war?</li>
+                            </ul>
+                        </li>
+                    </ol>
+                    <p class="tip">Use details from <em>both</em> poems: the one you chose, and “Dulce et Decorum Est.”</p>
+                    <div class="owen"><strong>Remember:</strong> Owen was a British officer who fought in the trenches of the First World War. He was killed in battle in November 1918, one week before the war ended.</div>
+                </aside>
+            </div>
+
+            <div class="st-source">
+                <h2>Sources</h2>
+                <ul>
+                    <li>Jessie Pope, “Who’s for the Game?” (1915). Public domain.</li>
+                    <li>Rupert Brooke, “The Soldier,” <i>1914 and Other Poems</i> (Sidgwick &amp; Jackson, 1915). Public domain.</li>
+                    <li>Alfred, Lord Tennyson, “The Charge of the Light Brigade” (1854). Public domain.</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <script>
+    const tabs = document.querySelectorAll('.tabs button');
+    tabs.forEach(t => t.addEventListener('click', () => {
+        tabs.forEach(x => x.setAttribute('aria-selected', x === t));
+        document.querySelectorAll('.poem').forEach(p => p.hidden = p.id !== 'p-' + t.dataset.p);
+        document.getElementById('pickMsg').hidden = true;
+    }));
+    </script>
+</body>
+</html>
