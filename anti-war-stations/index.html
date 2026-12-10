@@ -42,6 +42,12 @@
         .sign__title { font-family: 'Saira Stencil One', sans-serif; text-transform: uppercase; font-size: 29px; line-height: 1.05; margin: 6px 0 10px; }
         .sign__desc { font-family: 'IBM Plex Sans', sans-serif; font-size: 16px; }
         .sign__tag { position: absolute; top: 18px; right: 18px; font-family: 'IBM Plex Sans', sans-serif; font-size: 13px; font-weight: 700; border: 2px solid currentColor; padding: 2px 8px; border-radius: 999px; }
+        .packet { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; background: #2F3326; color: #F6F1E3; padding: 20px 24px; margin: 8px 0 6px; font-family: 'IBM Plex Sans', sans-serif; }
+        .packet h2 { font-family: 'Saira Stencil One', sans-serif; font-weight: 400; font-size: 30px; text-transform: uppercase; }
+        .packet p { font-size: 16px; max-width: 52ch; }
+        .packet__btns { display: flex; gap: 12px; flex-wrap: wrap; }
+        .packet__btn { font-weight: 700; font-size: 17px; text-decoration: none; background: var(--accent); color: #fff; padding: 12px 18px; }
+        .packet__btn--alt { background: transparent; border: 2px solid #F6F1E3; color: #F6F1E3; padding: 10px 16px; }
     </style>
 </head>
 <body>
@@ -58,11 +64,23 @@
         </section>
 
         <div class="rules">
-            <div class="rule"><b>12 minutes each</b>Your group rotates when Mr. Colin calls time.</div>
-            <div class="rule"><b>One packet</b>Type every answer in your Google Doc station packet.</div>
+            <div class="rule"><b>Rotate together</b>Your group moves to the next station when Mr. Colin calls time.</div>
+            <div class="rule"><b>One packet</b>Type every answer in your station packet. Get your copy below before you start.</div>
             <div class="rule"><b>Headphones</b>Bring headphones for Stations 2 and 5. Every song link opens the full recording.</div>
             <div class="rule"><b>Exit ticket</b>Fill in the Google Form at the end of class.</div>
         </div>
+
+
+        <section class="packet">
+            <div>
+                <h2>Your station packet</h2>
+                <p>Make your own copy before you start, then type every answer in it as you move through the stations.</p>
+            </div>
+            <div class="packet__btns">
+                <a class="packet__btn" href="https://docs.google.com/document/d/1-TnVlroPdRMi29uu2YczPOIk-uFBIHXR0bj8IQ2nXRg/copy" target="_blank" rel="noopener">Make a Google Docs copy →</a>
+                <a class="packet__btn packet__btn--alt" href="anti-war-station-packet.docx" download>Download Word file ↓</a>
+            </div>
+        </section>
 
         <div class="signs">
             <a class="sign" href="station1-images.html">
