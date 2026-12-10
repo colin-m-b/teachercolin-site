@@ -1,0 +1,171 @@
+/* ================================
+   9 Zurich · Unit 2 final summative (Protest Poetry)
+   Layers on site.css + assignment.css + 9-zurich-playlist.css
+   (reuses the "march poster" look). Adds: technique placards that
+   open pop-up cards, three-part task cards, and the route steps.
+   ================================ */
+
+/* ---------- Technique placards (buttons) ---------- */
+.techniques { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 30px 20px; }
+.techniques > li::after { height: 26px; }
+.techniques .placard { gap: 8px; padding: 16px 18px 18px; }
+.techniques .placard__num { font-family: var(--poster); font-size: 1.25rem; color: var(--fg); opacity: 0.85; }
+.playlist .techniques .placard h3 { font-size: 1.75rem; }
+.playlist .techniques .placard .placard__gloss { font-size: 0.9375rem; font-weight: 600; letter-spacing: 0.02em; }
+.tech-open {
+    margin-top: auto;
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 14px;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: var(--fg);
+    color: var(--bg);
+    border: none;
+    cursor: pointer;
+}
+.tech-open:hover { text-decoration: underline; text-underline-offset: 3px; }
+.tech-open:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
+
+/* ---------- Pop-up technique card ---------- */
+.tech-modal {
+    --poster: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    place-items: center;
+    padding: 20px;
+    background: rgba(31, 36, 33, 0.66);
+}
+.tech-modal.is-open { display: grid; animation: tm-fade 0.18s ease; }
+@keyframes tm-fade { from { opacity: 0; } to { opacity: 1; } }
+
+.tech-card {
+    width: min(580px, 100%);
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    background: #FFFFFF;
+    border: 4px solid var(--ink);
+    box-shadow: 10px 10px 0 var(--accent);
+    animation: tm-pop 0.24s cubic-bezier(.2, 1.3, .4, 1);
+}
+@keyframes tm-pop { from { transform: scale(0.92) rotate(-1.5deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .tech-modal.is-open, .tech-card { animation: none; } }
+
+.tech-card__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    background: var(--accent);
+    color: #FFFFFF;
+    padding: 16px 22px 14px;
+}
+.tech-card__count { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.tech-card__name {
+    font-family: var(--poster);
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: clamp(2.25rem, 7vw, 3rem);
+    line-height: 1;
+    margin-top: 4px;
+}
+.tech-card__gloss { font-size: 0.9375rem; font-weight: 600; margin-top: 2px; }
+.tech-card__close {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border: 3px solid #FFFFFF;
+    border-radius: 50%;
+    background: transparent;
+    color: #FFFFFF;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+}
+.tech-card__close:hover,
+.tech-card__close:focus-visible { background: #FFFFFF; color: var(--accent); }
+
+.tech-card__body { padding: 18px 22px 20px; }
+.tech-card__label {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+}
+.tech-card__def { font-size: 1.125rem; font-weight: 600; color: var(--ink); line-height: 1.5; }
+.tech-card__quote {
+    margin: 18px 0 6px;
+    padding: 14px 18px;
+    background: var(--accent-pale);
+    border-left: 8px solid var(--accent);
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: 1.3125rem;
+    line-height: 1.45;
+    color: var(--ink);
+}
+.tech-card__src { font-size: 0.9375rem; color: var(--ink-secondary); margin-bottom: 16px; }
+.tech-card__how { font-size: 1.0625rem; line-height: 1.6; color: var(--ink-secondary); }
+.tech-card__emotion { margin-top: 10px; font-size: 1rem; color: var(--ink); }
+.tech-card__emotion b { color: var(--accent); }
+
+.tech-card__nav {
+    display: flex;
+    justify-content: space-between;
+    border-top: 3px solid var(--ink);
+}
+.tech-card__nav button {
+    flex: 1;
+    min-height: 50px;
+    font: inherit;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    background: #FFFFFF;
+    color: var(--ink);
+    border: none;
+    cursor: pointer;
+}
+.tech-card__nav button + button { border-left: 3px solid var(--ink); }
+.tech-card__nav button:hover,
+.tech-card__nav button:focus-visible { background: var(--ink); color: #FFFFFF; }
+
+body.modal-open { overflow: hidden; }
+
+/* ---------- Route (process) ---------- */
+.route { margin-top: 20px; }
+.route .step { border: 3px solid var(--ink); border-top: 10px solid var(--ink); }
+.route .step--summative { border-top-color: var(--accent); }
+.route .step::before { font-family: var(--poster); font-size: 2.75rem; }
+.route .step__tag {
+    display: inline-block;
+    margin-bottom: 8px;
+    padding: 3px 9px;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--ink);
+    color: #FFFFFF;
+}
+.route .step--summative .step__tag { background: var(--accent); }
+
+/* ---------- Print ---------- */
+@media print {
+    .tech-open, .tech-modal { display: none !important; }
+    .techniques > li::after { display: none; }
+    .route .step, .route .step--summative { border-color: #000; }
+    .route .step__tag { background: #fff; color: #000; border: 1px solid #000; }
+}
