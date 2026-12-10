@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Station 1: The Camera Protests | 9 Zurich</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="stations.css">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <style>
+        /* Theme: a photographer's contact sheet on a darkroom light table. Each photo is a numbered frame on a film strip. */
+        body { background: #1C1B19; color: #EFE8D8; font-family: 'IBM Plex Sans', sans-serif; }
+        .head { padding: 34px 0 6px; }
+        .head small { font-family: 'IBM Plex Mono', monospace; letter-spacing: .14em; color: #E8925C; font-size: 14px; text-transform: uppercase; }
+        .head h1 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(54px, 9vw, 104px); line-height: .9; }
+        .head p { font-size: 20px; max-width: 56ch; color: #D8D0BE; }
+        .st-meta { margin-top: 14px; color: #E8925C; }
+
+        .st-task { color: var(--ink); }
+
+        /* Chosen photos: a work view that shows the two frames large, with the questions beside them */
+        .work { display: none; margin: 10px 0 30px; background: #2A2825; border: 1px solid #45413B; padding: 18px; }
+        .work.show { display: block; }
+        .work h2 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 34px; letter-spacing: .02em; }
+        .work__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 10px; }
+        @media (max-width: 900px) { .work__grid { grid-template-columns: 1fr; } }
+        .work__item { background: #F4EEE0; color: var(--ink); padding: 12px 12px 16px; }
+        .work__item img { width: 100%; height: 340px; object-fit: contain; background: #111; display: block; cursor: zoom-in; }
+        .work__item .cap { font-family: 'IBM Plex Mono', monospace; font-size: 14px; margin: 8px 0; }
+        .work__item ol { padding-left: 1.3em; font-size: 16px; }
+        .work__item li { margin: 6px 0; }
+
+        /* The contact sheet */
+        .sheet { background: #0E0D0C; padding: 26px 22px; margin: 18px 0 10px; position: relative; }
+        .sheet::before, .sheet::after {
+            content: ''; position: absolute; left: 0; right: 0; height: 12px;
+            background: repeating-linear-gradient(90deg, transparent 0 14px, #2B2925 14px 26px);
+        }
+        .sheet::before { top: 6px; } .sheet::after { bottom: 6px; }
+        .frames { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+        @media (max-width: 1000px) { .frames { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        .frame { background: #F4EEE0; color: var(--ink); padding: 10px 10px 12px; transition: transform .15s; }
+        .frame:hover { transform: translateY(-3px); }
+        .frame__img { width: 100%; height: 230px; object-fit: cover; display: block; background: #222; cursor: zoom-in; }
+        .frame__num { display: flex; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; margin-top: 8px; color: #8A3B22; }
+        .frame__cap { font-size: 15px; line-height: 1.35; margin: 4px 0 10px; }
+        .frame__row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+        .pick {
+            font-family: 'IBM Plex Sans', sans-serif; font-weight: 700; font-size: 15px; cursor: pointer;
+            border: 2px solid var(--ink); background: #fff; padding: 7px 12px; touch-action: manipulation;
+        }
+        .pick[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+        .frame.chosen { outline: 4px solid var(--accent); outline-offset: 3px; }
+        .frame__link { font-size: 14px; color: #3B443E; }
+        .fallback {
+            height: 230px; display: grid; place-items: center; text-align: center; padding: 16px;
+            background: #2B2925; color: #EFE8D8; font-size: 15px;
+        }
+        .fallback a { color: #F2C14E; font-weight: 700; }
+        .counter { font-family: 'IBM Plex Mono', monospace; color: #E8925C; margin-top: 12px; }
+
+        /* Lightbox */
+        .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.92); display: none; place-items: center; z-index: 20; padding: 20px; cursor: zoom-out; }
+        .lightbox.show { display: grid; }
+        .lightbox img { max-width: 96vw; max-height: 86vh; object-fit: contain; }
+        .lightbox p { color: #ddd; font-family: 'IBM Plex Mono', monospace; font-size: 14px; text-align: center; margin-top: 10px; }
+
+        .st-source { color: #B9B1A0; border-top-color: #45413B; }
+        .st-source h2 { color: #E8E0CF; }
+    </style>
+</head>
+<body>
+    <div class="st-bar">
+        <span class="st-bar__class">9 Zurich · Anti-war stations</span>
+        <a href="index.html">← All stations</a>
+    </div>
+
+    <main class="st-wrap">
+        <header class="head">
+            <small>Contact sheet · 1964–1971</small>
+            <h1>The Camera Protests</h1>
+            <p>Photographers were at the marches too. Their pictures reached millions of people who were never there. What did those pictures make people feel?</p>
+            <div class="st-meta"><span>Station 1</span><span>12 minutes</span></div>
+        </header>
+
+        <div class="st-task">
+            <h2>Your task</h2>
+            <ol>
+                <li>Look at all six frames. Tap a photo to see it full size.</li>
+                <li>Choose <strong>two</strong> photos. Press <strong>Choose this photo</strong> under each one. They will appear large at the top of the page.</li>
+                <li>For each of your two photos, answer these three questions in your packet:
+                    <ul>
+                        <li><strong>What do you see?</strong> Write bullet points or quick notes that sum up the image.</li>
+                        <li><strong>What emotion or emotions</strong> do you think an audience is expected to feel when looking at this image?</li>
+                        <li><strong>Which elements of the image</strong> are most effective in creating those emotions?</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <section class="work" id="work" aria-live="polite">
+            <h2>Your two photos</h2>
+            <div class="work__grid" id="workGrid"></div>
+        </section>
+
+        <div class="sheet">
+            <div class="frames" id="frames"></div>
+        </div>
+        <div class="counter" id="counter">0 of 2 photos chosen</div>
+
+        <div class="st-source">
+            <h2>Sources</h2>
+            <ul id="sources"></ul>
+            <p style="margin-top:8px">Frames 1, 2, 4, 5 and 6 are U.S. government or Library of Congress photographs with no known copyright restrictions. Frame 3 is shared on Wikimedia Commons under a CC BY-SA 2.0 license.</p>
+        </div>
+    </main>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full-size photo">
+        <div><img id="lbImg" alt=""><p id="lbCap"></p></div>
+    </div>
+
+    <script>
+    const FP = name => 'https://commons.wikimedia.org/wiki/Special:FilePath/' + name;
+    const PHOTOS = [
+        {
+            img: FP('Demonstrators_against_the_war_in_Vietnam_holding_signs_on_the_boardwalk_during_the_1964_Democratic_National_Convention.jpg') + '?width=1600',
+            cap: 'Atlantic City, New Jersey, August 1964',
+            alt: 'Demonstrators holding signs on a boardwalk',
+            link: 'https://commons.wikimedia.org/wiki/File:Demonstrators_against_the_war_in_Vietnam_holding_signs_on_the_boardwalk_during_the_1964_Democratic_National_Convention.jpg',
+            credit: 'Warren K. Leffler, U.S. News &amp; World Report Collection, Library of Congress. Demonstrators on the boardwalk during the 1964 Democratic National Convention.'
+        },
+        {
+            img: FP('Vietnamdem.jpg') + '?width=1600',
+            cap: 'The Pentagon, Arlington, Virginia, October 21, 1967',
+            alt: 'A demonstrator holds out a flower toward a line of military police',
+            link: 'https://www.docsteach.org/documents/document/demonstrator-offering-flower',
+            credit: 'S.Sgt. Albert R. Simpson, U.S. Army. National Archives, photograph 111-CC-46331.'
+        },
+        {
+            img: FP('Abraham_Lincoln_Brigade_Vietnam_War_Protesters.PNG') + '?width=1600',
+            cap: 'Memorial Bridge, Washington, D.C., October 1967',
+            alt: 'Older men marching arm in arm across a bridge behind banners',
+            link: 'https://commons.wikimedia.org/wiki/File:Abraham_Lincoln_Brigade_Vietnam_War_Protesters.PNG',
+            credit: 'Frank Wolfe, White House Photograph Office. Lyndon B. Johnson Library, via Wikimedia Commons (CC BY-SA 2.0).'
+        },
+        {
+            img: FP('Vietnam_War_protestors_at_the_March_on_the_Pentagon.jpg') + '?width=1600',
+            cap: 'Lincoln Memorial Reflecting Pool, Washington, D.C., October 21, 1967',
+            alt: 'A large crowd of protesters with signs beside a long pool',
+            link: 'https://commons.wikimedia.org/wiki/File:Vietnam_War_protestors_at_the_March_on_the_Pentagon.jpg',
+            credit: 'Frank Wolfe, White House Photograph Office. Lyndon B. Johnson Library, via Wikimedia Commons.'
+        },
+        {
+            img: FP('Young_%22hippie%22_standing_in_front_of_a_row_of_National_Guard_soldiers,_across_the_street_from_the_Hilton_Hotel_at_Grant_Park,_at_the_Democratic_National_Convention_in_Chicago,_August_26,_1968.jpg') + '?width=1600',
+            cap: 'Grant Park, Chicago, August 1968',
+            alt: 'A young man standing in front of a row of soldiers',
+            link: 'https://www.loc.gov/pictures/resource/ppmsca.40810/',
+            credit: 'Warren K. Leffler, U.S. News &amp; World Report Collection, Library of Congress (LC-DIG-ppmsca-40810).'
+        },
+        {
+            img: 'https://tile.loc.gov/storage-services/service/pnp/ppmsca/50400/50431v.jpg',
+            cap: 'The U.S. Capitol, Washington, D.C., May 1971',
+            alt: 'A large crowd of young people gathered on the grounds of the U.S. Capitol',
+            link: 'https://www.loc.gov/resource/ppmsca.50431/',
+            credit: 'Thomas J. O’Halloran and Marion S. Trikosko, U.S. News &amp; World Report Collection, Library of Congress (LC-DIG-ppmsca-50431).'
+        }
+    ];
+
+    const chosen = [];
+    const framesEl = document.getElementById('frames');
+
+    function imgTag(p, cls) {
+        return `<img class="${cls}" src="${p.img}" alt="${p.alt}" loading="lazy" referrerpolicy="no-referrer" data-full="${p.img}">`;
+    }
+
+    PHOTOS.forEach((p, i) => {
+        const f = document.createElement('figure');
+        f.className = 'frame'; f.dataset.i = i;
+        f.innerHTML = `${imgTag(p, 'frame__img')}
+            <div class="frame__num"><span>FRAME ${i + 1}</span><span>▸ ${i + 1}A</span></div>
+            <figcaption class="frame__cap">${p.cap}</figcaption>
+            <div class="frame__row">
+                <button type="button" class="pick" aria-pressed="false">Choose this photo</button>
+                <a class="frame__link" href="${p.link}" target="_blank" rel="noopener">Open original ↗</a>
+            </div>`;
+        framesEl.appendChild(f);
+    });
+
+    // If a photo can't load (e.g. a school filter), show a link to the original instead.
+    document.addEventListener('error', e => {
+        const img = e.target;
+        if (img.tagName !== 'IMG' || img.dataset.failed) return;
+        img.dataset.failed = '1';
+        const box = document.createElement('div');
+        box.className = 'fallback';
+        const p = PHOTOS[+img.closest('[data-i]').dataset.i];
+        box.innerHTML = `<div>This photo didn’t load here.<br><a href="${p.link}" target="_blank" rel="noopener">Open it on the archive site ↗</a></div>`;
+        img.replaceWith(box);
+    }, true);
+
+    framesEl.addEventListener('click', e => {
+        const btn = e.target.closest('.pick');
+        const img = e.target.closest('img');
+        const frame = e.target.closest('.frame');
+        if (img) return openLightbox(+frame.dataset.i);
+        if (!btn) return;
+        const i = +frame.dataset.i;
+        const at = chosen.indexOf(i);
+        if (at > -1) chosen.splice(at, 1);
+        else { if (chosen.length === 2) chosen.shift(); chosen.push(i); }
+        render();
+    });
+
+    function render() {
+        document.querySelectorAll('.frame').forEach(f => {
+            const on = chosen.includes(+f.dataset.i);
+            f.classList.toggle('chosen', on);
+            const b = f.querySelector('.pick');
+            b.setAttribute('aria-pressed', on);
+            b.textContent = on ? 'Chosen ✓ (tap to remove)' : 'Choose this photo';
+        });
+        const grid = document.getElementById('workGrid');
+        grid.innerHTML = chosen.map(i => `<div class="work__item" data-i="${i}">
+            ${imgTag(PHOTOS[i], '')}
+            <div class="cap">Frame ${i + 1} · ${PHOTOS[i].cap}</div>
+            <ol>
+                <li>What do you see?</li>
+                <li>What emotion(s) is the audience expected to feel?</li>
+                <li>Which elements of the image are most effective in creating those emotions?</li>
+            </ol></div>`).join('');
+        grid.querySelectorAll('img').forEach(im => im.addEventListener('click', () => openLightbox(+im.closest('[data-i]').dataset.i)));
+        document.getElementById('work').classList.toggle('show', chosen.length > 0);
+        document.getElementById('counter').textContent = `${chosen.length} of 2 photos chosen`;
+    }
+
+    const lb = document.getElementById('lightbox');
+    function openLightbox(i) {
+        document.getElementById('lbImg').src = PHOTOS[i].img;
+        document.getElementById('lbImg').alt = PHOTOS[i].alt;
+        document.getElementById('lbCap').textContent = `Frame ${i + 1} · ${PHOTOS[i].cap} · Tap anywhere to close`;
+        lb.classList.add('show');
+    }
+    lb.addEventListener('click', () => lb.classList.remove('show'));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('show'); });
+
+    document.getElementById('sources').innerHTML = PHOTOS.map((p, i) =>
+        `<li>Frame ${i + 1}: ${p.credit} <a href="${p.link}" target="_blank" rel="noopener">Source ↗</a></li>`).join('');
+    </script>
+</body>
+</html>
