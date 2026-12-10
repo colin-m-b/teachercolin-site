@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Station 5: Soundtrack of a War | 9 Zurich</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:wght@400;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="stations.css">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <style>
+        /* Theme: a newsroom wire desk. Events arrive as torn-off news-wire bulletins; songs are 45 rpm record sleeves. */
+        body { font-family: 'IBM Plex Sans', sans-serif; background: #E7E2D6; }
+        .masthead { padding: 30px 0 14px; border-bottom: 4px double #1F2421; margin-bottom: 8px; }
+        .masthead small { font-family: 'IBM Plex Mono', monospace; letter-spacing: .14em; font-size: 14px; color: var(--accent); text-transform: uppercase; }
+        .masthead h1 { font-family: 'Old Standard TT', Georgia, serif; font-weight: 700; font-size: clamp(44px, 7vw, 84px); line-height: 1; }
+        .masthead p { font-family: 'Old Standard TT', Georgia, serif; font-size: 21px; max-width: 60ch; margin-top: 6px; }
+        .st-meta { margin-top: 12px; color: #1F2421; }
+
+        h2.sec { font-family: 'Old Standard TT', Georgia, serif; font-size: 32px; margin: 26px 0 4px; }
+        .sec-sub { font-size: 16px; margin-bottom: 12px; max-width: 80ch; }
+
+        .desk { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 26px; align-items: start; }
+        @media (max-width: 900px) { .desk { grid-template-columns: 1fr; } }
+        .col-label { font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 8px; }
+
+        /* Timeline slots */
+        .slots { display: grid; gap: 10px; }
+        .slot { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 10px; align-items: stretch; cursor: pointer; }
+        .slot__n { display: grid; place-items: center; background: #1F2421; color: #fff; font-family: 'Old Standard TT', serif; font-weight: 700; font-size: 26px; }
+        .slot__n small { display: block; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: .06em; font-weight: 400; }
+        .slot__drop { min-height: 74px; border: 2px dashed #8A8578; display: grid; align-items: center; padding: 6px; background: rgba(255,255,255,.35); }
+        .slot__drop:empty::after { content: 'Tap a bulletin, then tap here'; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #6B736C; padding-left: 6px; }
+        .slots.armed .slot__drop { border-color: var(--accent); background: #FDF0EC; }
+
+        /* Bulletins */
+        .tray { display: grid; gap: 10px; min-height: 120px; padding: 10px; border: 2px solid #1F2421; background: #D6D0C0; }
+        .tray:empty::after { content: 'All bulletins placed. Check your order below.'; font-family: 'IBM Plex Mono', monospace; font-size: 14px; }
+        .tray.armed { outline: 3px dashed var(--accent); }
+        .bulletin {
+            background: #FFFDF7; border: 1px solid #B9B2A0; padding: 10px 12px 12px; cursor: pointer; position: relative;
+            font-family: 'IBM Plex Mono', monospace; font-size: 14px; line-height: 1.45; touch-action: manipulation;
+            clip-path: polygon(0 0, 100% 0, 100% 92%, 97% 100%, 93% 93%, 88% 100%, 83% 94%, 77% 100%, 71% 93%, 66% 100%, 60% 94%, 54% 100%, 48% 93%, 42% 100%, 36% 94%, 30% 100%, 24% 93%, 18% 100%, 12% 94%, 6% 100%, 0 93%);
+            padding-bottom: 20px;
+        }
+        .bulletin__id { font-weight: 600; color: var(--accent); }
+        .bulletin__head { font-family: 'Old Standard TT', serif; font-weight: 700; font-size: 19px; line-height: 1.15; margin: 2px 0 4px; }
+        .bulletin__clue { margin-top: 6px; padding-top: 6px; border-top: 1px dotted #999; }
+        .bulletin__match { margin-top: 8px; display: flex; gap: 8px; align-items: center; font-family: 'IBM Plex Sans', sans-serif; font-weight: 600; font-size: 14px; }
+        .bulletin__match select { font: inherit; padding: 4px 6px; border: 2px solid #1F2421; background: #fff; }
+        .slot__drop .bulletin { box-shadow: none; }
+
+        /* Record sleeves */
+        .records { display: grid; grid-template-columns: 1fr; gap: 12px; }
+        .desk .sec { font-size: 26px; margin-top: 22px; }
+        .record { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; background: #1F2421; color: #F1ECE0; padding: 14px; }
+        .disc { width: 72px; height: 72px; border-radius: 50%; background: radial-gradient(circle, #C8452C 0 13px, #111 14px 20px, #2a2a2a 21px 22px, #111 23px 28px, #2a2a2a 29px 30px, #111 31px); position: relative; }
+        .disc span { position: absolute; inset: 0; display: grid; place-items: center; font-family: 'Old Standard TT', serif; font-weight: 700; color: #fff; font-size: 20px; }
+        .record h3 { font-family: 'Old Standard TT', serif; font-size: 22px; line-height: 1.1; }
+        .record .by { font-size: 14px; color: #E8925C; font-weight: 600; margin: 2px 0 6px; }
+        .record .kind { font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #BDB6A6; }
+        .record p { font-size: 15px; line-height: 1.4; color: #E4DED0; }
+        .record .links { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; }
+        .record .links a { font-weight: 700; font-size: 14px; color: #1F2421; background: #F2C14E; padding: 5px 10px; text-decoration: none; }
+        .record .links a.alt { background: transparent; color: #F2C14E; border: 2px solid #F2C14E; padding: 3px 8px; }
+
+        .checks { display: flex; flex-wrap: wrap; gap: 26px; margin: 22px 0 6px; }
+        .check { flex: 1 1 300px; background: #FFFDF7; border: 2px solid #1F2421; padding: 14px 16px; }
+        .check h3 { font-family: 'Old Standard TT', serif; font-size: 22px; margin-bottom: 4px; }
+        .check p { font-size: 15px; margin-bottom: 10px; }
+        .st-done h2 { font-family: 'Old Standard TT', serif; }
+    </style>
+</head>
+<body>
+    <div class="st-bar">
+        <span class="st-bar__class">9 Zurich · Anti-war stations</span>
+        <a href="index.html">← All stations</a>
+    </div>
+
+    <main class="st-wrap">
+        <header class="masthead">
+            <small>Wire desk · 1965–1972</small>
+            <h1>Soundtrack of a War</h1>
+            <p>Seven news bulletins have come in out of order. Each one inspired, or is linked to, a song or a poem. Put the news in order, then find its soundtrack.</p>
+            <div class="st-meta"><span>Station 5</span><span>12 minutes</span><span>Headphones</span></div>
+        </header>
+
+        <div class="st-task">
+            <h2>Your task</h2>
+            <ol>
+                <li><strong>Order the news.</strong> The bulletins have no dates. Read every bulletin and its <strong>clue</strong>. Tap a bulletin, then tap a numbered slot. Slot 1 is the earliest event and slot 7 is the latest. (Tap a placed bulletin to move it again.)</li>
+                <li><strong>Find the soundtrack.</strong> Read the seven record sleeves. Split the songs between your group and listen using the links. For each bulletin, choose the song or poem that is connected to it.</li>
+                <li><strong>Check</strong> your order and your matches with the buttons. They tell you how many you have right, but not which ones.</li>
+                <li><strong>In your packet,</strong> copy your order and write one sentence for each event explaining <em>how</em> the song or poem is connected to it.</li>
+            </ol>
+        </div>
+
+        <h2 class="sec">1 · Order the news &nbsp;·&nbsp; 2 · Find the soundtrack</h2>
+        <div class="desk">
+            <div>
+                <div class="col-label">Timeline · earliest at the top</div>
+                <div class="slots" id="slots"></div>
+            </div>
+            <div>
+                <div class="col-label">Incoming bulletins</div>
+                <div class="tray" id="tray"></div>
+                <h2 class="sec">2 · Find the soundtrack</h2>
+                <p class="sec-sub">Each link opens the full song (or the full poem) in a new tab. “Where Are You Now, My Son?” runs over 20 minutes, so listen to the first few minutes only.</p>
+                <div class="records" id="records"></div>
+            </div>
+        </div>
+
+        <div class="checks">
+            <div class="check">
+                <h3>Check your order</h3>
+                <p>Place all seven bulletins first.</p>
+                <button class="st-btn" id="checkOrder" type="button">Check order</button>
+                <div class="st-feedback" id="orderFb" aria-live="polite"></div>
+            </div>
+            <div class="check">
+                <h3>Check your matches</h3>
+                <p>Choose a song or poem on all seven bulletins first.</p>
+                <button class="st-btn" id="checkMatch" type="button">Check matches</button>
+                <div class="st-feedback" id="matchFb" aria-live="polite"></div>
+            </div>
+        </div>
+
+        <div class="st-done" id="done">
+            <h2>Desk cleared: everything is in place.</h2>
+            <p>Copy your timeline into your packet. Then, for each event, write one sentence explaining how its song or poem is connected to it.</p>
+        </div>
+
+        <div class="st-source">
+            <h2>Sources</h2>
+            <ul>
+                <li>Troop and draft figures: U.S. Department of State, Office of the Historian, <i>Foreign Relations of the United States, 1964–1968</i>, vol. III, document 97.</li>
+                <li>Moratorium march: Roy Rosenzweig Center for History and New Media, <i>Histories of the National Mall</i>, “Moratorium to End the War in Vietnam.”</li>
+                <li>26th Amendment: National Archives and Ronald Reagan Presidential Library, “Amendment 26: Voting Age Eighteen.”</li>
+                <li>Song and poem details: the recordings and published texts listed on each record sleeve.</li>
+            </ul>
+        </div>
+    </main>
+
+    <script>
+    // Bulletins are lettered A–G in a fixed, shuffled order so the packet letters always match the screen.
+    const EVENTS = {
+        A: { head: 'Shootings at Kent State University',
+             body: 'Students at a university protest after President Nixon sends U.S. troops into Cambodia, widening the war. National Guard soldiers open fire on the crowd. Four students are killed and nine are wounded.',
+             clue: 'Five months earlier, young men had watched their birthdays being drawn on live TV.' },
+        B: { head: 'The President’s Troop Announcement',
+             body: 'President Lyndon Johnson tells the country he is raising the number of U.S. soldiers in Vietnam from 75,000 to 125,000. To find enough men, the number of young men drafted each month will double, from 17,000 to 35,000.',
+             clue: 'Only a few months earlier, U.S. planes had started bombing North Vietnam.' },
+        C: { head: 'The Christmas Bombing of Hanoi',
+             body: 'For about eleven days around Christmas, U.S. B-52 bombers carry out the heaviest bombing of the war on Hanoi and Hải Phòng. About a month later, a peace agreement is signed in Paris.',
+             clue: 'By now, 18-year-olds have been allowed to vote for more than a year.' },
+        D: { head: 'The Moratorium March',
+             body: 'About half a million people gather in Washington, D.C., for one of the largest protests in U.S. history. On stage, a famous folk singer leads the whole crowd in one short new song, over and over, calling out “Are you listening, Nixon?” between the lines.',
+             clue: 'By now, more than four years have passed since the president’s big troop announcement.' },
+        E: { head: 'Operation Rolling Thunder',
+             body: 'The United States begins a long campaign of bombing North Vietnam from the air. Planes attack roads, bridges, factories and other targets. The campaign lasts more than three years.',
+             clue: 'A few months later, the president makes a big announcement about sending more soldiers.' },
+        F: { head: 'The 26th Amendment',
+             body: 'The U.S. Constitution is changed so that 18-year-olds, and not just people aged 21 and over, can vote in every election. The states approve it faster than any amendment before it.',
+             clue: 'Soldiers had shot four university students just over a year before this.' },
+        G: { head: 'The First Draft Lottery',
+             body: 'On live television, officials pull capsules holding all 366 birthdays of the year out of a glass jar. Young men whose birthdays come out first will be the first called up to fight. Families across the country watch.',
+             clue: 'This happens about two weeks after the huge march in Washington, D.C.' }
+    };
+
+    const yt = q => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+    const sp = q => 'https://open.spotify.com/search/' + encodeURIComponent(q);
+    const RECORDS = [
+        { n: 1, kind: 'Song', title: 'Fortunate Son', by: 'Creedence Clearwater Revival',
+          about: 'A fast, angry rock song. The singer says he was not born into a rich or powerful family, and that the sons of senators and millionaires never have to go and fight.',
+          links: [['▶ Listen', yt('Creedence Clearwater Revival Fortunate Son official')], ['Spotify', sp('Fortunate Son Creedence Clearwater Revival')]] },
+        { n: 2, kind: 'Poem', title: 'What Were They Like?', by: 'Denise Levertov',
+          about: 'A poem written as six questions and six answers. Someone asks what the people of Viet Nam were like. The answers describe a gentle farming people whose world has been destroyed, and say that no one can be sure any more.',
+          links: [['Read the poem', 'https://www.poemhunter.com/poem/what-were-they-like/'], ['Hear it read', yt('Denise Levertov What Were They Like poem reading')]] },
+        { n: 3, kind: 'Song', title: 'Ohio', by: 'Crosby, Stills, Nash & Young',
+          about: 'Written and recorded within weeks of the event it is about. The singer names the president, mentions soldiers, and asks the listener to imagine finding someone they know lying dead on the ground.',
+          links: [['▶ Listen', yt('Crosby Stills Nash Young Ohio 1970 original')], ['Spotify', sp('Ohio Crosby Stills Nash Young')]] },
+        { n: 4, kind: 'Song', title: 'Where Are You Now, My Son?', by: 'Joan Baez',
+          about: 'A 22-minute piece that mixes singing, speaking and real sound recordings: air-raid sirens, explosions, and a woman crying out for her child. The singer was inside the city while it happened.',
+          links: [['▶ Listen', yt('Joan Baez Where Are You Now My Son 1973')], ['Spotify', sp('Where Are You Now My Son Joan Baez')]] },
+        { n: 5, kind: 'Song', title: 'I-Feel-Like-I’m-Fixin’-to-Die Rag', by: 'Country Joe and the Fish',
+          about: 'A cheerful, bouncy tune with dark, sarcastic words. It tells young men that their country needs them to go and fight, and tells parents to send their sons off quickly.',
+          links: [['▶ Listen', yt('Country Joe and the Fish I Feel Like I\'m Fixin\' to Die Rag')], ['Spotify', sp('Fixin to Die Rag Country Joe')]] },
+        { n: 6, kind: 'Song', title: 'Give Peace a Chance', by: 'John Lennon and the Plastic Ono Band',
+          about: 'Recorded in a hotel room full of people. The verses rattle off long lists of words and names, while the very simple chorus asks for just one thing, again and again.',
+          links: [['▶ Listen', yt('Plastic Ono Band Give Peace a Chance official')], ['Spotify', sp('Give Peace a Chance Plastic Ono Band')]] },
+        { n: 7, kind: 'Song', title: 'Eve of Destruction', by: 'Barry McGuire',
+          about: 'A gloomy folk-rock song warning that the whole world is on the edge of destroying itself. One line complains about an unfair rule: young men can be sent to kill before they are allowed to do something else.',
+          links: [['▶ Listen', yt('Barry McGuire Eve of Destruction 1965')], ['Spotify', sp('Eve of Destruction Barry McGuire')]] }
+    ];
+
+    // Answers are encoded so they are not readable at a glance in the page source.
+    const KEY = JSON.parse(atob('eyJvcmRlciI6IkVCREdBRkMiLCJtYXRjaCI6eyJBIjozLCJCIjo1LCJDIjo0LCJEIjo2LCJFIjoyLCJGIjo3LCJHIjoxfX0='));
+
+    const slots = Array(7).fill(null);
+    const match = {};
+    let selected = null;
+
+    function bulletinHTML(id) {
+        const e = EVENTS[id];
+        const opts = ['<option value="">—</option>'].concat(RECORDS.map(r => `<option value="${r.n}" ${match[id] == r.n ? 'selected' : ''}>${r.n}. ${r.title}</option>`)).join('');
+        return `<div class="bulletin ${selected === id ? 'is-selected' : ''}" data-id="${id}" tabindex="0">
+            <div class="bulletin__id">BULLETIN ${id}</div>
+            <div class="bulletin__head">${e.head}</div>
+            <div>${e.body}</div>
+            <div class="bulletin__clue"><strong>Clue:</strong> ${e.clue}</div>
+            <label class="bulletin__match">Song or poem: <select data-id="${id}" aria-label="Song or poem for bulletin ${id}">${opts}</select></label>
+        </div>`;
+    }
+
+    function render() {
+        const slotsEl = document.getElementById('slots');
+        slotsEl.innerHTML = slots.map((id, i) => `<div class="slot" data-slot="${i}">
+            <div class="slot__n">${i + 1}${i === 0 ? '<small>EARLIEST</small>' : i === 6 ? '<small>LATEST</small>' : ''}</div>
+            <div class="slot__drop">${id ? bulletinHTML(id) : ''}</div></div>`).join('');
+        slotsEl.classList.toggle('armed', !!selected);
+        const tray = document.getElementById('tray');
+        tray.innerHTML = Object.keys(EVENTS).filter(id => !slots.includes(id)).map(bulletinHTML).join('');
+        tray.classList.toggle('armed', !!selected && slots.includes(selected));
+    }
+
+    document.addEventListener('change', e => {
+        const s = e.target.closest('select[data-id]'); if (!s) return;
+        match[s.dataset.id] = s.value ? +s.value : undefined;
+        document.getElementById('matchFb').textContent = '';
+    });
+
+    document.addEventListener('click', e => {
+        if (e.target.closest('select, label.bulletin__match')) return;
+        const b = e.target.closest('.bulletin');
+        const slot = e.target.closest('.slot');
+        const tray = e.target.closest('#tray');
+        if (b && (!selected || selected === b.dataset.id || !slot)) {
+            selected = selected === b.dataset.id ? null : b.dataset.id;
+            return render();
+        }
+        if (slot && selected) {
+            const i = +slot.dataset.slot;
+            const from = slots.indexOf(selected);
+            const occupant = slots[i];
+            if (from > -1) slots[from] = occupant;   // swap if moving between slots
+            slots[i] = selected;
+            selected = null;
+            document.getElementById('orderFb').textContent = '';
+            return render();
+        }
+        if (tray && selected && slots.includes(selected)) {
+            slots[slots.indexOf(selected)] = null;
+            selected = null;
+            return render();
+        }
+    });
+
+    document.getElementById('checkOrder').addEventListener('click', () => {
+        const fb = document.getElementById('orderFb');
+        const placed = slots.filter(Boolean).length;
+        if (placed < 7) { fb.textContent = `Place all seven bulletins first (${placed} of 7 placed).`; return; }
+        const right = slots.filter((id, i) => KEY.order[i] === id).length;
+        fb.textContent = right === 7 ? '7 of 7 in the right place. Your timeline is correct!' : `${right} of 7 bulletins are in the right place. Reread the clues and try again.`;
+        finished();
+    });
+
+    document.getElementById('checkMatch').addEventListener('click', () => {
+        const fb = document.getElementById('matchFb');
+        const chosen = Object.keys(EVENTS).filter(id => match[id]).length;
+        if (chosen < 7) { fb.textContent = `Choose a song or poem on every bulletin first (${chosen} of 7 chosen).`; return; }
+        const right = Object.keys(EVENTS).filter(id => KEY.match[id] === match[id]).length;
+        fb.textContent = right === 7 ? '7 of 7 matches are correct!' : `${right} of 7 matches are correct. Listen again and look for details that link a song to an event.`;
+        finished();
+    });
+
+    function finished() {
+        const orderOk = slots.every((id, i) => KEY.order[i] === id);
+        const matchOk = Object.keys(EVENTS).every(id => KEY.match[id] === match[id]);
+        document.getElementById('done').classList.toggle('show', orderOk && matchOk);
+    }
+
+    document.getElementById('records').innerHTML = RECORDS.map(r => `<article class="record">
+        <div class="disc"><span>${r.n}</span></div>
+        <div><div class="kind">${r.kind}</div><h3>${r.title}</h3><div class="by">${r.by}</div><p>${r.about}</p>
+        <div class="links">${r.links.map((l, i) => `<a class="${i ? 'alt' : ''}" href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</div></div>
+    </article>`).join('');
+
+    render();
+    </script>
+</body>
+</html>
