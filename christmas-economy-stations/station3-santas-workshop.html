@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Station 3: Santa’s Workshop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="stylesheet" href="stations.css">
+<style>
+.probs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.prob{background:#fff;border:1.5px solid var(--light);border-radius:14px;padding:16px 18px}
+.prob .meta{margin-bottom:2px}
+.prob h3{margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-family:'IBM Plex Mono',monospace;font-size:16px}
+th,td{border:1.5px solid var(--light);padding:8px 10px;text-align:center}
+th{background:var(--wash);color:var(--deep);font-weight:600}
+td:first-child,th:first-child{text-align:left}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:6px 0 6px 44px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:6px;width:30px;height:30px;border-radius:50%;background:var(--deep);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:15px}
+.letter{background:#fff;border:1.5px solid var(--light);border-left:8px solid var(--accent);border-radius:6px;padding:18px 24px;font-family:'Source Serif 4',Georgia,serif;font-size:20px}
+@media(max-width:1000px){.probs{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.probs{grid-template-columns:1fr}}
+</style></head><body>
+<div class="bar"><b>10 Edmonton · Christmas and the Economy</b><a href="index.html">← All stations</a></div>
+<main>
+<div class="top"><div class="num">3</div><div>
+<div class="meta">Station<span class="timer">15 minutes</span></div>
+<h1>Santa’s Workshop</h1></div></div>
+<p class="key">What should the North Pole make, and what should it buy from other countries?</p>
+
+<div class="box"><b>The situation.</b> Santa’s elves have been making everything themselves. Santa has heard that he could trade with other countries instead. He needs an economist to tell him what his workshop should make and what it should buy.</div>
+
+<h2>Part A: Five trade problems</h2>
+<div class="instr">Each table shows how many of each good can be made in <b>one day</b> if all the workers make only that good. For each problem, on your worksheet:
+<ol class="steps">
+<li>Work out the <b>opportunity cost</b> of each good for both producers.</li>
+<li>Decide who has the <b>comparative advantage</b> in each good.</li>
+<li>Write which good Santa’s Workshop should make, and which it should buy.</li>
+</ol></div>
+<div class="probs">
+<div class="prob"><div class="meta">Problem 1</div><h3>The Workshop and Vietnam</h3>
+<table><tr><th></th><th>Sweaters</th><th>Wooden trains</th></tr>
+<tr><td>Santa’s Workshop</td><td>20</td><td>60</td></tr>
+<tr><td>Vietnam</td><td>30</td><td>30</td></tr></table></div>
+<div class="prob"><div class="meta">Problem 2</div><h3>The Workshop and Japan</h3>
+<table><tr><th></th><th>Teddy bears</th><th>Game consoles</th></tr>
+<tr><td>Japan</td><td>40</td><td>20</td></tr>
+<tr><td>Santa’s Workshop</td><td>40</td><td>5</td></tr></table></div>
+<div class="prob"><div class="meta">Problem 3</div><h3>The Workshop and Switzerland</h3>
+<table><tr><th></th><th>Wooden trains</th><th>Chocolate boxes</th></tr>
+<tr><td>Santa’s Workshop</td><td>60</td><td>30</td></tr>
+<tr><td>Switzerland</td><td>80</td><td>80</td></tr></table></div>
+<div class="prob"><div class="meta">Problem 4</div><h3>The Workshop and Mexico</h3>
+<table><tr><th></th><th>Sweaters</th><th>Teddy bears</th></tr>
+<tr><td>Mexico</td><td>15</td><td>10</td></tr>
+<tr><td>Santa’s Workshop</td><td>20</td><td>40</td></tr></table></div>
+<div class="prob"><div class="meta">Problem 5</div><h3>The Workshop and Germany</h3>
+<table><tr><th></th><th>Bicycles</th><th>Wooden trains</th></tr>
+<tr><td>Santa’s Workshop</td><td>10</td><td>60</td></tr>
+<tr><td>Germany</td><td>30</td><td>90</td></tr></table></div>
+<div class="prob" style="background:var(--wash);border-color:var(--wash)"><div class="meta">Remember</div><p style="margin:0;font-size:17px">Opportunity cost of one unit of a good = what you give up ÷ what you get.<br><br>Being able to make <i>more</i> of something is not the same as having the comparative advantage in it.</p></div>
+</div>
+
+<h2>Part B: Write to Santa</h2>
+<div class="instr">Write a short letter to Santa (about 150 words) on your worksheet. Tell him:
+<ul>
+<li>which goods his workshop should make, and which he should buy from other countries;</li>
+<li>why those are the best goods for the workshop to make, using <b>opportunity cost</b> and <b>comparative advantage</b>;</li>
+<li>at least one surprise from the problems: a case where the answer is not what Santa might expect.</li>
+</ul></div>
+<div class="letter">Dear Santa,<br>I have studied your workshop’s production, and my advice is …</div>
+
+<div class="ws"><b>On your worksheet:</b> complete the table for all five problems in Part A, then write your letter to Santa in Part B.</div>
+</main></body></html>
