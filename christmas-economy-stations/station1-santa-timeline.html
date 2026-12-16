@@ -7,12 +7,30 @@
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="stylesheet" href="stations.css">
 <style>
-.events{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.ev{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start;background:#fff;border:1.5px solid var(--light);border-radius:6px;padding:14px 18px;box-shadow:3px 3px 0 var(--wash)}
+.tlwrap{display:grid;grid-template-columns:auto 1fr;gap:0 14px}
+.axis{display:flex;flex-direction:column;justify-content:space-between;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;padding:6px 0}
+.axis .line{flex:1;width:3px;background:var(--light);margin:8px 0;border-radius:2px}
+.events{list-style:none;margin:0;padding:0;counter-reset:pos}
+.ev{counter-increment:pos;display:grid;grid-template-columns:44px 40px 46px 1fr auto;gap:12px;align-items:center;background:#fff;border:1.5px solid var(--light);border-radius:8px;padding:10px 14px;margin-bottom:10px;box-shadow:3px 3px 0 var(--wash);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y;position:relative}
+.ev::before{content:counter(pos);font-family:'Source Serif 4',Georgia,serif;font-weight:700;font-size:26px;color:var(--light);text-align:center}
+.ev.drag{cursor:grabbing;z-index:5;box-shadow:0 10px 24px rgba(18,64,60,.25);border-color:var(--accent);transition:none}
+.grip{touch-action:none;display:flex;align-items:center;justify-content:center;height:46px;border-radius:8px;background:var(--wash);color:var(--accent);font-size:22px;letter-spacing:-3px;cursor:grab}
+.mv{display:flex;flex-direction:column;gap:4px}
+.mv button{font:inherit;font-size:14px;line-height:1;width:34px;height:26px;border:1.5px solid var(--light);background:#fff;color:var(--deep);border-radius:6px;cursor:pointer}
+.mv button:hover{background:var(--wash)}
+.ev.ok{border-color:#2E7D32;background:#EEF7EE}
+.ev.no{border-color:#B23A3A;background:#FBEEEE}
+.ev.ok::after,.ev.no::after{position:absolute;right:-14px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+.ev.ok::after{content:"✓";background:#2E7D32}
+.ev.no::after{content:"✗";background:#B23A3A}
+.checkrow{display:flex;gap:16px;align-items:center;margin:16px 0 0 0;flex-wrap:wrap}
+.checkrow button{font:inherit;font-weight:600;background:var(--deep);color:#fff;border:0;border-radius:999px;padding:10px 24px;cursor:pointer}
+.checkrow button:hover{background:var(--accent)}
+#result{font-weight:600;color:var(--deep)}
 .ev .l{width:46px;height:46px;border-radius:50%;background:var(--deep);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Source Serif 4',Georgia,serif;font-weight:700;font-size:24px}
 .dive{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .dive .card b{display:block;font-family:'Source Serif 4',Georgia,serif;font-size:21px;color:var(--deep)}
-@media(max-width:900px){.events,.dive{grid-template-columns:1fr}}
+@media(max-width:900px){.dive{grid-template-columns:1fr}}
 </style></head><body>
 <div class="bar"><b>10 Edmonton · Christmas and the Economy</b><a href="index.html">← All stations</a></div>
 <main>
@@ -22,22 +40,24 @@
 <p class="key">How did Santa Claus become part of American culture, and who made it happen?</p>
 
 <h2>Part A: Put the events in order</h2>
-<div class="instr">These ten events helped create the Santa Claus we know today. They are <b>not</b> in order. Work with your group to put them in chronological order, from earliest to latest. Write the letters in order on your worksheet. Look for clues in each event, and check online if your group cannot agree.</div>
-<div class="events">
-<div class="ev"><div class="l">A</div><div>A mail-order company gives away a free story booklet to shoppers. The story introduces a ninth reindeer who is laughed at because of his glowing red nose.</div></div>
-<div class="ev"><div class="l">B</div><div>A New York writer publishes a comic history of his city. In it, Saint Nicholas, a saint honoured by the city’s early Dutch settlers, rides over the rooftops in a wagon and drops presents down chimneys.</div></div>
-<div class="ev"><div class="l">C</div><div>A cartoonist draws Santa for a national magazine. Santa wears a jacket covered in stars and stripes and hands out gifts to soldiers in an army camp, in the middle of a war between the American states.</div></div>
-<div class="ev"><div class="l">D</div><div>A store advertisement prints the wrong phone number, and children calling Santa reach a US military air-defence centre instead. The officer on duty has his staff tell the children where Santa is on the radar.</div></div>
-<div class="ev"><div class="l">E</div><div>An eight-year-old girl writes to a New York newspaper to ask whether Santa Claus is real. The newspaper prints her letter with an answer that becomes one of the most reprinted newspaper editorials in the English language.</div></div>
-<div class="ev"><div class="l">F</div><div>A short picture book of poems for children is printed in New York. It shows “Santeclaus” arriving on a sleigh pulled by a single reindeer.</div></div>
-<div class="ev"><div class="l">G</div><div>A soft-drink company hires an illustrator to paint a warm, smiling, life-size Santa for its winter advertisements. He keeps painting this Santa for the company for more than 30 years.</div></div>
-<div class="ev"><div class="l">H</div><div>A shop owner in Massachusetts dresses up as Santa Claus in his own store. Families come by train from other towns so their children can meet him.</div></div>
-<div class="ev"><div class="l">I</div><div>A Hollywood film tells the story of a department-store Santa who goes to court to prove that he is the real Santa Claus.</div></div>
-<div class="ev"><div class="l">J</div><div>A newspaper in a small New York town prints an unsigned poem about a visit from Saint Nicholas. It gives him eight reindeer, each with a name, and has him come down the chimney on Christmas Eve.</div></div>
-</div>
+<div class="instr">These ten events helped create the Santa Claus we know today. They are <b>not</b> in order. Work with your group to put them in chronological order, from earliest to latest. Drag each event by its handle (or use the arrows) so the earliest is at the top and the latest is at the bottom. Look for clues in each event, and check online if your group cannot agree. When you are ready, press <b>Check my order</b>. Keep going until every event is in the right place, then write the letters in order in your packet.</div>
+<div class="tlwrap"><div class="axis"><span>Earliest</span><span class="line"></span><span>Latest</span></div>
+<ol class="events" id="events">
+<li class="ev" data-k="A"><span class="grip" aria-hidden="true">⋮⋮</span><div class="l">A</div><div>A mail-order company gives away a free story booklet to shoppers. The story introduces a ninth reindeer who is laughed at because of his glowing red nose.</div><div class="mv"><button type="button" class="up" aria-label="Move A earlier">▲</button><button type="button" class="dn" aria-label="Move A later">▼</button></div></li>
+<li class="ev" data-k="B"><span class="grip" aria-hidden="true">⋮⋮</span><div class="l">B</div><div>A New York writer publishes a comic history of his city. In it, Saint Nicholas, a saint honoured by the city’s early Dutch settlers, rides over the rooftops in a wagon and drops presents down chimneys.</div><div class="mv"><button type="button" class="up" aria-label="Move B earlier">▲</button><button type="button" class="dn" aria-label="Move B later">▼</button></div></li>
+<li class="ev" data-k="C"><span class="grip" aria-hidden="true">⋮⋮</span><div class="l">C</div><div>A cartoonist draws Santa for a national magazine. Santa wears a jacket covered in stars and stripes and hands out gifts to soldiers in an army camp, in the middle of a war between the American states.</div><div class="mv"><button type="button" class="up" aria-label="Move C earlier">▲</button><button type="button" class="dn" aria-label="Move C later">▼</button></div></li>
+<li class="ev" data-k="D"><span class="grip" aria-hidden="true">⋮⋮</span><div class="l">D</div><div>A store advertisement prints the wrong phone number, and children calling Santa reach a US military air-defence centre instead. The officer on duty has his staff tell the children where Santa is on the radar.</div><div class="mv"><button type="button" class="up" aria-label="Move D earlier">▲</button><button type="button" class="dn" aria-label="Move D later">▼</button></div></li>
+<li class="ev" data-k="E"><span class="grip" aria-hidden="true">⋮⋮</span><div class="l">E</div><div>An eight-year-old girl writes to a New York newspaper to ask whether Santa Claus is real. The newspaper prints her letter with an answer that becomes one of the most reprinted newspaper editorials in the English language.</div><div class="mv"><button type="button" class="up" aria-label="Move E earlier">▲</button><button type="button" class="dn" aria-label="Move E later">▼</button></div></li>
+<li class="ev" data-k="F"><span class="grip" aria-hidden="true">⋮⋮</span><div class="l">F</div><div>A short picture book of poems for children is printed in New York. It shows “Santeclaus” arriving on a sleigh pulled by a single reindeer.</div><div class="mv"><button type="button" class="up" aria-label="Move F earlier">▲</button><button type="button" class="dn" aria-label="Move F later">▼</button></div></li>
+<li class="ev" data-k="G"><span class="grip" aria-hidden="true">⋮⋮</span><div class="l">G</div><div>A soft-drink company hires an illustrator to paint a warm, smiling, life-size Santa for its winter advertisements. He keeps painting this Santa for the company for more than 30 years.</div><div class="mv"><button type="button" class="up" aria-label="Move G earlier">▲</button><button type="button" class="dn" aria-label="Move G later">▼</button></div></li>
+<li class="ev" data-k="H"><span class="grip" aria-hidden="true">⋮⋮</span><div class="l">H</div><div>A shop owner in Massachusetts dresses up as Santa Claus in his own store. Families come by train from other towns so their children can meet him.</div><div class="mv"><button type="button" class="up" aria-label="Move H earlier">▲</button><button type="button" class="dn" aria-label="Move H later">▼</button></div></li>
+<li class="ev" data-k="I"><span class="grip" aria-hidden="true">⋮⋮</span><div class="l">I</div><div>A Hollywood film tells the story of a department-store Santa who goes to court to prove that he is the real Santa Claus.</div><div class="mv"><button type="button" class="up" aria-label="Move I earlier">▲</button><button type="button" class="dn" aria-label="Move I later">▼</button></div></li>
+<li class="ev" data-k="J"><span class="grip" aria-hidden="true">⋮⋮</span><div class="l">J</div><div>A newspaper in a small New York town prints an unsigned poem about a visit from Saint Nicholas. It gives him eight reindeer, each with a name, and has him come down the chimney on Christmas Eve.</div><div class="mv"><button type="button" class="up" aria-label="Move J earlier">▲</button><button type="button" class="dn" aria-label="Move J later">▼</button></div></li>
+</ol></div>
+<div class="checkrow"><button type="button" id="check">Check my order</button><span id="result" aria-live="polite"></span></div>
 
 <h2>Part B: Deeper dive</h2>
-<div class="instr">Choose <b>one</b> event. Research it online and answer these four questions on your worksheet. Use at least two trustworthy sources and write down where you found each answer.</div>
+<div class="instr">Choose <b>one</b> event. Research it online and answer these four questions in your packet. Use at least two trustworthy sources and write down where you found each answer.</div>
 <div class="dive">
 <div class="card"><b>When?</b>The exact year, and the month or day if you can find it.</div>
 <div class="card"><b>Who?</b>The people and organizations involved: writers, artists, companies, newspapers, the military.</div>
@@ -47,5 +67,42 @@
 
 <div class="box"><b>Think about it:</b> Look back at the ten events. How many of them were started by a business? What does that tell you about where Santa came from?</div>
 
-<div class="ws"><b>On your worksheet:</b> write your order of letters in Part A, answer the four deeper dive questions in Part B, and answer the “Think about it” question.</div>
+<div class="ws"><b>In your packet:</b> write your final order of letters in Part A, answer the four deeper dive questions in Part B, and answer the “Think about it” question.</div>
+<script>
+(()=>{
+const list=document.getElementById('events'),res=document.getElementById('result');
+const K=["hklg4g","14gt05r","ul0fwm","1vnf5x2","pq6l3e","8dzrjq","11cnkep","1g10l8","1r5bpp5","gycfm5"];
+const h=s=>{let x=2166136261;for(const c of s){x^=c.charCodeAt(0);x=Math.imul(x,16777619)}return (x>>>0).toString(36)};
+const clear=()=>{list.querySelectorAll('.ev').forEach(e=>e.classList.remove('ok','no'));res.textContent=''};
+document.getElementById('check').onclick=()=>{
+  let n=0;[...list.children].forEach((e,i)=>{const ok=h('santa|'+i+'|'+e.dataset.k)===K[i];e.classList.toggle('ok',ok);e.classList.toggle('no',!ok);if(ok)n++});
+  res.textContent=n===10?'All ten are in the right place! Now choose one event for your deeper dive.':n+' of 10 are in the right place. Move the red ones and check again.';
+};
+list.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const li=b.closest('.ev');
+  if(b.classList.contains('up')&&li.previousElementSibling)list.insertBefore(li,li.previousElementSibling);
+  if(b.classList.contains('dn')&&li.nextElementSibling)list.insertBefore(li.nextElementSibling,li);
+  clear();b.focus();});
+let drag=null,startY=0;
+list.addEventListener('pointerdown',e=>{
+  const li=e.target.closest('.ev');if(!li||e.target.closest('button'))return;
+  if(e.pointerType!=='mouse'&&!e.target.closest('.grip'))return;
+  e.preventDefault();drag=li;startY=e.clientY;li.classList.add('drag');li.setPointerCapture(e.pointerId);clear();lastY=e.clientY;
+});
+let lastY=0,timer=null;
+const step=y=>{
+  const prev=drag.previousElementSibling,next=drag.nextElementSibling;
+  const move=sib=>{const t=drag.offsetTop;sib();startY+=drag.offsetTop-t;};
+  if(next){const r=next.getBoundingClientRect();if(y>r.top+r.height/2)move(()=>list.insertBefore(next,drag));}
+  if(prev){const r=prev.getBoundingClientRect();if(y<r.top+r.height/2)move(()=>list.insertBefore(drag,prev));}
+  drag.style.transform='translateY('+(y-startY)+'px)';
+};
+window.addEventListener('pointermove',e=>{if(!drag)return;lastY=e.clientY;step(lastY);});
+const auto=()=>{if(!drag)return;const edge=70;let d=0;
+  if(lastY<edge)d=-Math.ceil((edge-lastY)/5);else if(lastY>innerHeight-edge)d=Math.ceil((lastY-innerHeight+edge)/5);
+  if(d){const before=scrollY;scrollBy(0,d);startY-=scrollY-before;step(lastY);}};
+list.addEventListener('pointerdown',()=>{if(drag&&!timer)timer=setInterval(auto,16);});
+const end=()=>{clearInterval(timer);timer=null;if(!drag)return;drag.style.transform='';drag.classList.remove('drag');drag=null;};
+window.addEventListener('pointerup',end);window.addEventListener('pointercancel',end);
+})();
+</script>
 </main></body></html>
