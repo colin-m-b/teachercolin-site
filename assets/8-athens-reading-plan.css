@@ -1,0 +1,63 @@
+/* Winter break reading plan (8 Athens) — extends site.css and assignment.css */
+
+.reading-plan .block p { max-width: 70ch; }
+
+.plan__label {
+    font-size: 0.9375rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.plan__days { margin-top: 20px; border-top: 1px solid var(--hairline); }
+
+.plan__row {
+    display: grid;
+    grid-template-columns: 17rem 1fr;
+    gap: 24px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--hairline);
+}
+
+.plan__date { font-weight: 600; font-size: 1.0625rem; color: var(--accent); }
+.plan__read { font-weight: 600; font-size: 1.125rem; color: var(--ink); }
+.plan__write { font-size: 1.0625rem; color: var(--ink-secondary); }
+
+.plan__row--free .plan__date,
+.plan__row--free .plan__read { font-weight: 400; color: var(--muted); }
+
+.plan__note { margin-top: 18px; }
+
+.reading-plan .steps + .plan__note { margin-top: 24px; }
+
+@media (max-width: 640px) {
+    .plan__row { grid-template-columns: 1fr; gap: 2px; }
+}
+
+@media print {
+    @page { size: A4; margin: 10mm 14mm; }
+    body { font-size: 10pt; line-height: 1.35; }
+    .assignment-hero { padding: 0 0 8px; }
+    .assignment-hero h1 { font-size: 22pt; }
+    .assignment-hero__sub { margin-top: 4px; font-size: 11pt; }
+    .reading-plan .block { margin-top: 10px; }
+    .reading-plan .block h2 { font-size: 15pt; padding-bottom: 3px; margin-bottom: 6px; border-bottom-width: 2px; }
+    .reading-plan .block h3 { font-size: 11.5pt; margin: 5px 0 1px; }
+    .reading-plan .block p, .reading-plan .block li { font-size: 10pt; line-height: 1.3; max-width: none; margin-bottom: 1px; }
+    .reading-plan .block ul { max-width: none; }
+    .reading-plan .steps { gap: 10px; }
+    .reading-plan .step { padding: 6px 10px 8px; border-top-width: 3px; }
+    .reading-plan .step::before { font-size: 14pt; margin-bottom: 2px; }
+    .reading-plan .step__title { font-size: 10.5pt; margin-bottom: 2px; }
+    .plan { break-inside: avoid; }
+    .plan__label, .plan__date, .plan__read, .plan__write { color: #000; font-size: 10pt; }
+    .plan__label { font-size: 9pt; }
+    .plan__days { margin-top: 6px; border-top-color: #000; }
+    .plan__row { grid-template-columns: 6cm 1fr; padding: 1.5px 0; border-bottom-color: #999; break-inside: avoid; }
+    .plan__read, .plan__write { display: inline; }
+    .plan__write::before { content: ' · '; }
+    .plan__row--free .plan__date, .plan__row--free .plan__read { color: #000; }
+    .plan__note, .reading-plan .steps + .plan__note { margin-top: 6px; }
+    .reading-plan .parents { padding: 2px 12px 4px; border-left-width: 4px; }
+}
